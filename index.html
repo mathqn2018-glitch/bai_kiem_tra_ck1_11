@@ -285,6 +285,7 @@
                     <div>
                         <h3 class="text-lg sm:text-xl font-extrabold text-indigo-900">KẾT QUẢ BÀI LÀM</h3>
                         <p id="result-student-info" class="text-xs sm:text-sm text-indigo-700 mt-0.5"></p>
+                        <p id="sheet-sync-status" class="hidden text-xs font-semibold mt-1"></p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 no-print">
                         <button id="btn-download-pdf" onclick="downloadSubmittedPDF()"
@@ -391,7 +392,7 @@
     </div>
 
     <!-- Custom Modal (No alert/confirm) -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Xác nhận</h3>
             <p id="modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
@@ -409,6 +410,12 @@
     </div>
 
     <script>
+        /* =========================================================
+         * 0. CẤU HÌNH GỬI ĐIỂM VỀ GOOGLE SHEETS (XUẤT EXCEL CẢ LỚP)
+         * ========================================================= */
+        // Đường link Web App Apps Script nhận điểm tự động:
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxBqBz9bAXIomR1qVht3uqnfExwpV71uN8_FiMBSY9d20RfN1rXiVVEYiI6qlAFfCfXnA/exec";
+
         /* =========================================================
          * 1. INLINE SVG 3D DIAGRAMS FOR PART II (TRUE/FALSE)
          * ========================================================= */
@@ -2090,29 +2097,85 @@
             document.getElementById('btn-submit-top').textContent = "Xem kết quả";
             document.getElementById('btn-submit-bottom').textContent = "Xem lại bảng điểm";
 
+            // Gửi điểm tự động về Google Sheets (nếu giáo viên đã dán link GOOGLE_SHEET_URL)
+            sendScoreToGoogleSheet({
+                submittedAt: nowStr,
+                subject: "Toán 11 - Ôn tập HK1",
+                name: studentInfo.name,
+                cls: studentInfo.cls,
+                examCode: currentExam.examCode,
+                p1Score: Number(p1Score.toFixed(2)),
+                p2Score: Number(p2Score.toFixed(2)),
+                p3Score: Number(p3Score.toFixed(2)),
+                totalScore: Number(totalScore.toFixed(2)),
+                rating: rating,
+                duration: `${usedMin} phút ${usedRemSec} giây`,
+                note: isTimeUp ? "Hết giờ tự động nộp" : "Nộp đúng giờ"
+            });
+
             const resultPanel = document.getElementById('result-panel');
             resultPanel.classList.remove('hidden');
             scrollToEl('result-panel');
         }
 
+        async function sendScoreToGoogleSheet(payload) {
+            const statusEl = document.getElementById('sheet-sync-status');
+            if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.trim() === "") {
+                statusEl.classList.add('hidden');
+                return;
+            }
+
+            statusEl.classList.remove('hidden');
+            statusEl.className = "text-xs font-semibold mt-1 text-amber-700";
+            statusEl.textContent = "⏳ Đang gửi điểm về bảng điểm của giáo viên...";
+
+            try {
+                await fetch(GOOGLE_SHEET_URL.trim(), {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                statusEl.className = "text-xs font-semibold mt-1 text-emerald-700";
+                statusEl.textContent = "✅ Đã lưu điểm tự động về bảng điểm của giáo viên!";
+            } catch (err) {
+                console.error("Lỗi gửi điểm về Google Sheets:", err);
+                statusEl.className = "text-xs font-semibold mt-1 text-rose-700";
+                statusEl.innerHTML = `⚠️ Không gửi được điểm do lỗi mạng. Em hãy bấm <strong>Tải bài làm (PDF)</strong> để nộp cho giáo viên.`;
+            }
+        }
+
         async function downloadSubmittedPDF() {
             const btn = document.getElementById('btn-download-pdf');
             const originalHtml = btn.innerHTML;
-            if (typeof html2pdf === 'undefined') { window.print(); return; }
+
+            if (typeof html2pdf === 'undefined') {
+                window.print();
+                return;
+            }
 
             const safeName = removeVietnameseTones(studentInfo.name || 'Hoc_Sinh');
             const safeClass = removeVietnameseTones(studentInfo.cls || '11');
             const fileName = `Bai_Lam_Toan_11_${currentExam.examCode}_${safeName}_${safeClass}.pdf`;
+
             const exportArea = document.getElementById('exam-export-area');
             const noPrintEls = exportArea.querySelectorAll('.no-print');
 
             try {
                 btn.disabled = true;
-                btn.innerHTML = `<span>Đang tạo PDF...</span>`;
+                btn.innerHTML = `
+                    <svg class="w-4 h-4 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                    <span>Đang tạo PDF...</span>
+                `;
+
                 currentExam.activePart3.forEach(q => {
                     const inp = document.getElementById(`p3-input-${q.id}`);
                     if (inp) inp.setAttribute('value', inp.value);
                 });
+
                 noPrintEls.forEach(el => el.classList.add('hidden'));
 
                 const opt = {
@@ -2123,9 +2186,10 @@
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
                     pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
                 };
+
                 await html2pdf().set(opt).from(exportArea).save();
             } catch (err) {
-                console.error("Lỗi tải PDF bài làm:", err);
+                console.error('Lỗi xuất PDF bài làm:', err);
                 window.print();
             } finally {
                 noPrintEls.forEach(el => el.classList.remove('hidden'));
