@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Cuối Kì 1 Toán 11 — Tự Động Xáo Trộn & In Đề Giấy PDF</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX for crisp math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <!-- html2pdf.js for direct PDF download -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .katex { font-size: 1.03em; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Clean Paper Exam Print Typography (No Answers) */
+        .paper-sheet {
+            font-family: 'Times New Roman', Georgia, serif;
+            color: #0f172a;
+            line-height: 1.5;
+            background: #ffffff;
+        }
+        .paper-sheet .katex { font-size: 1.0em; }
+        .paper-block {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            #paper-preview-screen { padding: 0 !important; background: #ffffff !important; }
+            #paper-sheet-content {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 8mm 10mm !important;
+                max-width: 100% !important;
+            }
+            .question-card, .paper-block { break-inside: avoid; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <div id="start-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-50 via-white to-emerald-50">
+        <div class="max-w-xl w-full bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 sm:px-8 py-6 text-white">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur">
+                    Ngân hàng 75 câu hỏi Toán 11 • Tự động xáo trộn mã đề
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">
+                    ÔN TẬP CUỐI KÌ I — TOÁN 11
+                </h1>
+                <p class="text-sm text-indigo-100 mt-1.5">
+                    Mỗi lượt nhập tên sẽ sinh <strong>1 mã đề ngẫu nhiên khác nhau</strong>. Học sinh có thể làm trực tuyến hoặc <strong>tải/in đề trắng không đáp án</strong> để làm trên giấy.
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-5">
+                <!-- Structure Overview -->
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+                        <p class="text-xs font-semibold text-indigo-600">Phần I</p>
+                        <p class="text-base font-extrabold text-slate-900 mt-0.5">12 câu TN</p>
+                        <p class="text-[11px] text-slate-500">6,0 điểm (0,5đ/câu)</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                        <p class="text-xs font-semibold text-emerald-600">Phần II</p>
+                        <p class="text-base font-extrabold text-slate-900 mt-0.5">2 câu Đ/S</p>
+                        <p class="text-[11px] text-slate-500">2,0 điểm (0,25đ/ý)</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
+                        <p class="text-xs font-semibold text-amber-700">Phần III</p>
+                        <p class="text-base font-extrabold text-slate-900 mt-0.5">2 câu TLN</p>
+                        <p class="text-[11px] text-slate-500">2,0 điểm (1,0đ/câu)</p>
+                    </div>
+                </div>
+
+                <!-- Student Input Form -->
+                <div class="space-y-3.5">
+                    <div>
+                        <label for="start-name" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                            Họ và tên học sinh <span class="text-rose-500">*</span>
+                        </label>
+                        <input id="start-name" type="text" placeholder="Nhập họ và tên học sinh..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                    </div>
+                    <div>
+                        <label for="start-class" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                            Lớp <span class="text-rose-500">*</span>
+                        </label>
+                        <input id="start-class" type="text" placeholder="Ví dụ: 11A1"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                    </div>
+                    <p id="start-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2">
+                        Vui lòng nhập đầy đủ Họ tên và Lớp trước khi tạo đề!
+                    </p>
+                </div>
+
+                <!-- Two Clear Modes: Online Test vs Paper Exam (No Answers) -->
+                <div class="space-y-3 pt-1">
+                    <button onclick="startOnlineExam()"
+                        class="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+                        <span>Làm bài trực tuyến ngay (Chấm điểm tự động)</span>
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="openPaperMode(false)"
+                            class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                            </svg>
+                            <span>Xem &amp; In đề giấy (Không đáp án)</span>
+                        </button>
+
+                        <button id="btn-direct-pdf-start" onclick="openPaperMode(true)"
+                            class="w-full py-3 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>Tải đề giấy PDF (Không đáp án)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs text-slate-500">
+                    Đề giấy chỉ chứa câu hỏi &amp; chỗ điền bài làm (<strong>không hiển thị đáp án</strong>) để học sinh làm trên giấy.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. PAPER EXAM SCREEN (NO ANSWERS) ==================== -->
+    <div id="paper-preview-screen" class="hidden min-h-screen bg-slate-200/70 pb-12">
+        <!-- Sticky Paper Action Bar -->
+        <div class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-300 shadow-sm no-print">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                    <button onclick="backToStartFromPaper()"
+                        class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        ← Đổi tên / Quay lại
+                    </button>
+                    <button onclick="shuffleNewPaperExam()"
+                        class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+                        ↻ Xáo đề giấy mới
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="window.print()"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>In đề ngay</span>
+                    </button>
+                    <button id="btn-download-paper-pdf" onclick="downloadBlankPaperPDF()"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Tải đề trắng (PDF)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Printable A4 Paper Sheet (Strictly NO Answers) -->
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 pt-6">
+            <div id="paper-sheet-content" class="paper-sheet bg-white rounded-xl shadow-lg border border-slate-300 p-6 sm:p-10 space-y-5">
+                <!-- Populated dynamically by renderPaperSheet() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. ONLINE EXAM WORKSPACE ==================== -->
+    <div id="exam-workspace" class="hidden">
+        <!-- Sticky Header Bar -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+            <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+                        T11
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Ôn Tập Toán 11</h1>
+                            <span id="header-exam-code" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">MĐ-0000</span>
+                        </div>
+                        <p id="header-student-label" class="text-xs text-slate-500 hidden sm:block"></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <!-- Switch to Paper Print of current exam -->
+                    <button onclick="switchCurrentExamToPaper()" title="In hoặc tải đề trắng không đáp án của mã đề này"
+                        class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span>In đề giấy</span>
+                    </button>
+
+                    <!-- Progress pill -->
+                    <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700">
+                        <span>Đã làm:</span>
+                        <span id="header-progress" class="text-indigo-600">0/22 ý</span>
+                    </div>
+
+                    <!-- Countdown Timer -->
+                    <div id="timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-700 font-bold text-sm tabular-nums">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span id="timer-display">45:00</span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button id="btn-submit-top" onclick="handleSubmitClick()"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+                        Nộp bài
+                    </button>
+                </div>
+            </div>
+            <div class="w-full h-1 bg-slate-100">
+                <div id="progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </header>
+
+        <!-- Main Exportable Container -->
+        <main id="exam-export-area" class="max-w-5xl mx-auto px-3 sm:px-6 py-6 space-y-6">
+            <!-- Exam Info Header Card -->
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-5 sm:px-7 py-5 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="banner-exam-code" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-white/20 backdrop-blur">
+                            Mã đề: MĐ-0000
+                        </span>
+                        <span class="text-xs sm:text-sm font-medium text-indigo-100">Thời gian: 45 phút • Thang điểm 10</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-2 tracking-tight">
+                        ĐỀ ÔN TẬP CUỐI HỌC KÌ I — TOÁN LỚP 11
+                    </h2>
+                    <p id="banner-student-info" class="text-xs sm:text-sm text-indigo-100 mt-1 font-medium"></p>
+                </div>
+
+                <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-indigo-700">Phần I. Trắc nghiệm (6,0đ)</p>
+                        <p class="text-slate-600 mt-0.5">12 câu • <strong>0,5 điểm/câu</strong></p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-emerald-700">Phần II. Đúng / Sai (2,0đ)</p>
+                        <p class="text-slate-600 mt-0.5">2 câu (8 ý) • <strong>0,25 điểm/ý</strong></p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="font-bold text-amber-700">Phần III. Trả lời ngắn (2,0đ)</p>
+                        <p class="text-slate-600 mt-0.5">2 câu • <strong>1,0 điểm/câu</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Summary Panel -->
+            <section id="result-panel" class="hidden bg-white rounded-2xl border-2 border-indigo-200 shadow-md overflow-hidden">
+                <div class="bg-indigo-50 px-5 sm:px-7 py-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-indigo-900">KẾT QUẢ BÀI LÀM</h3>
+                        <p id="result-student-info" class="text-xs sm:text-sm text-indigo-700 mt-0.5"></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <button id="btn-download-pdf" onclick="downloadSubmittedPDF()"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>Tải bài làm (PDF)</span>
+                        </button>
+                        <button onclick="openNewExamModal()"
+                            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            Làm đề mới khác
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-7">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="col-span-2 lg:col-span-1 p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white text-center shadow-sm">
+                            <p class="text-xs uppercase tracking-wider font-semibold text-indigo-100">Tổng điểm</p>
+                            <p id="res-total-score" class="text-3xl sm:text-4xl font-extrabold mt-1">0,00</p>
+                            <p id="res-rating" class="text-xs font-semibold mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/20"></p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                            <p class="text-xs uppercase tracking-wider font-semibold text-slate-500">Phần I (TN)</p>
+                            <p id="res-p1-score" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0,00 / 6,0</p>
+                            <p id="res-p1-count" class="text-xs text-slate-600 mt-1">Đúng 0/12 câu</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                            <p class="text-xs uppercase tracking-wider font-semibold text-slate-500">Phần II (Đ/S)</p>
+                            <p id="res-p2-score" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0,00 / 2,0</p>
+                            <p id="res-p2-count" class="text-xs text-slate-600 mt-1">Đúng 0/8 ý</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                            <p class="text-xs uppercase tracking-wider font-semibold text-slate-500">Phần III (TLN)</p>
+                            <p id="res-p3-score" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0,00 / 2,0</p>
+                            <p id="res-p3-count" class="text-xs text-slate-600 mt-1">Đúng 0/2 câu</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Question Navigation Palette -->
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 no-print">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Bảng điều hướng nhanh</h3>
+                    <div class="flex items-center gap-3 text-xs text-slate-500">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Chưa làm</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> Đã làm</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2" id="nav-palette"></div>
+            </section>
+
+            <!-- PART I CONTAINER -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-3 pt-1">
+                    <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider">Phần I</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Trắc nghiệm nhiều lựa chọn (6,0 điểm)</h2>
+                </div>
+                <div id="part1-container" class="space-y-4"></div>
+            </section>
+
+            <!-- PART II CONTAINER -->
+            <section class="space-y-4 pt-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider">Phần II</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Trắc nghiệm Đúng / Sai (2,0 điểm)</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 bg-emerald-50/70 border border-emerald-200 rounded-xl px-4 py-2.5">
+                    Trong mỗi ý <strong>a), b), c), d)</strong> ở mỗi câu, thí sinh chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> (mỗi ý đúng được <strong>0,25 điểm</strong>).
+                </p>
+                <div id="part2-container" class="space-y-5"></div>
+            </section>
+
+            <!-- PART III CONTAINER -->
+            <section class="space-y-4 pt-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-xl bg-amber-600 text-white text-xs font-bold uppercase tracking-wider">Phần III</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Câu hỏi trả lời ngắn (2,0 điểm)</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 bg-amber-50/80 border border-amber-200 rounded-xl px-4 py-2.5">
+                    Thí sinh tính toán và điền kết quả số vào ô trống bên dưới mỗi câu (mỗi câu đúng được <strong>1,0 điểm</strong>).
+                </p>
+                <div id="part3-container" class="space-y-4"></div>
+            </section>
+
+            <!-- Bottom Submit Bar -->
+            <section class="pt-4 pb-10 flex flex-col sm:flex-row items-center justify-center gap-3 no-print">
+                <button id="btn-submit-bottom" onclick="handleSubmitClick()"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-base shadow-md transition cursor-pointer">
+                    Nộp bài và xem điểm ngay
+                </button>
+                <button onclick="switchCurrentExamToPaper()"
+                    class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                    In / Tải đề giấy (Không đáp án)
+                </button>
+            </section>
+        </main>
+
+        <footer class="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500 no-print">
+            Hệ thống ôn tập cuối kì I Toán 11 • Tự động xáo trộn đề &amp; xuất đề giấy PDF
+        </footer>
+    </div>
+
+    <!-- Custom Modal (No alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Xác nhận</h3>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button id="modal-cancel" onclick="closeModal()"
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition cursor-pointer">
+                    Quay lại
+                </button>
+                <button id="modal-confirm"
+                    class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition cursor-pointer">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+         * 1. INLINE SVG 3D DIAGRAMS FOR PART II (TRUE/FALSE)
+         * ========================================================= */
+        const SVGS = {
+            // Câu 2.1: Hình hộp ABCD.EFGH
+            tf2_1: `<svg viewBox="0 0 280 185" class="w-60 sm:w-64 mx-auto my-2 bg-white rounded-xl border border-slate-200 p-1">
+                <!-- Top: A(80,25), D(230,25), C(175,55), B(25,55) -->
+                <!-- Bottom: E(110,125), H(260,125), G(205,155), F(55,155) -->
+                <!-- Hidden edges & diagonals -->
+                <line x1="80" y1="25" x2="110" y2="125" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,4"/>
+                <line x1="110" y1="125" x2="260" y2="125" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,4"/>
+                <line x1="110" y1="125" x2="55" y2="155" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,4"/>
+                <line x1="25" y1="55" x2="110" y2="125" stroke="#1e40af" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="230" y1="25" x2="110" y2="125" stroke="#1e40af" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="55" y1="155" x2="260" y2="125" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <!-- Visible edges -->
+                <polygon points="80,25 230,25 175,55 25,55" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="25" y1="55" x2="55" y2="155" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="175" y1="55" x2="205" y2="155" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="230" y1="25" x2="260" y2="125" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="55" y1="155" x2="205" y2="155" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="205" y1="155" x2="260" y2="125" stroke="#0f172a" stroke-width="1.6"/>
+                <!-- Visible diagonals -->
+                <line x1="25" y1="55" x2="230" y2="25" stroke="#1e40af" stroke-width="1.3"/>
+                <line x1="175" y1="55" x2="55" y2="155" stroke="#0f766e" stroke-width="1.3"/>
+                <line x1="175" y1="55" x2="260" y2="125" stroke="#0f766e" stroke-width="1.3"/>
+                <!-- Points & Labels -->
+                <text x="68" y="20" font-size="12" font-style="italic" font-weight="700">A</text>
+                <text x="10" y="59" font-size="12" font-style="italic" font-weight="700">B</text>
+                <text x="178" y="69" font-size="12" font-style="italic" font-weight="700">C</text>
+                <text x="234" y="22" font-size="12" font-style="italic" font-weight="700">D</text>
+                <text x="95" y="135" font-size="12" font-style="italic" font-weight="700">E</text>
+                <text x="42" y="169" font-size="12" font-style="italic" font-weight="700">F</text>
+                <text x="206" y="170" font-size="12" font-style="italic" font-weight="700">G</text>
+                <text x="263" y="130" font-size="12" font-style="italic" font-weight="700">H</text>
+            </svg>`,
+
+            // Câu 2.2: Hình hộp ABCD.A'B'C'D'
+            tf2_2: `<svg viewBox="0 0 280 185" class="w-60 sm:w-64 mx-auto my-2 bg-white rounded-xl border border-slate-200 p-1">
+                <!-- Top: A(90,22), D(245,22), C(185,55), B(30,55) -->
+                <!-- Bottom: A'(90,122), D'(245,122), C'(185,155), B'(30,155) -->
+                <!-- Hidden -->
+                <line x1="90" y1="22" x2="90" y2="122" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,4"/>
+                <line x1="90" y1="122" x2="245" y2="122" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,4"/>
+                <line x1="90" y1="122" x2="30" y2="155" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,4"/>
+                <line x1="90" y1="22" x2="30" y2="155" stroke="#1e40af" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="90" y1="22" x2="245" y2="122" stroke="#1e40af" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <line x1="30" y1="155" x2="245" y2="122" stroke="#1e40af" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <!-- Visible -->
+                <polygon points="90,22 245,22 185,55 30,55" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="30" y1="55" x2="30" y2="155" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="185" y1="55" x2="185" y2="155" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="245" y1="22" x2="245" y2="122" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="30" y1="155" x2="185" y2="155" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="185" y1="155" x2="245" y2="122" stroke="#0f172a" stroke-width="1.6"/>
+                <!-- Diagonals BC'D -->
+                <line x1="30" y1="55" x2="245" y2="22" stroke="#b91c1c" stroke-width="1.3"/>
+                <line x1="30" y1="55" x2="185" y2="155" stroke="#b91c1c" stroke-width="1.3"/>
+                <line x1="245" y1="22" x2="185" y2="155" stroke="#b91c1c" stroke-width="1.3"/>
+                <!-- Labels -->
+                <text x="80" y="17" font-size="12" font-style="italic" font-weight="700">A</text>
+                <text x="16" y="58" font-size="12" font-style="italic" font-weight="700">B</text>
+                <text x="188" y="68" font-size="12" font-style="italic" font-weight="700">C</text>
+                <text x="249" y="22" font-size="12" font-style="italic" font-weight="700">D</text>
+                <text x="72" y="122" font-size="12" font-style="italic" font-weight="700">A'</text>
+                <text x="18" y="171" font-size="12" font-style="italic" font-weight="700">B'</text>
+                <text x="186" y="172" font-size="12" font-style="italic" font-weight="700">C'</text>
+                <text x="250" y="127" font-size="12" font-style="italic" font-weight="700">D'</text>
+            </svg>`,
+
+            // Câu 2.3: Hình chóp S.ABCD đáy hình thoi, H, I, K trung điểm SA, AB, CD
+            tf2_3: `<svg viewBox="0 0 270 185" class="w-60 sm:w-64 mx-auto my-2 bg-white rounded-xl border border-slate-200 p-1">
+                <!-- S(115,20), A(90,115), D(240,115), C(180,162), B(30,162) -->
+                <!-- H mid SA(102.5,67.5), I mid AB(60,138.5), K mid CD(210,138.5) -->
+                <!-- Hidden -->
+                <line x1="115" y1="20" x2="90" y2="115" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4"/>
+                <line x1="90" y1="115" x2="30" y2="162" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4"/>
+                <line x1="90" y1="115" x2="240" y2="115" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4"/>
+                <polygon points="102.5,67.5 60,138.5 210,138.5" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>
+                <!-- Visible -->
+                <line x1="115" y1="20" x2="30" y2="162" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="115" y1="20" x2="180" y2="162" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="115" y1="20" x2="240" y2="115" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="30" y1="162" x2="180" y2="162" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="180" y1="162" x2="240" y2="115" stroke="#0f172a" stroke-width="1.6"/>
+                <!-- Dots -->
+                <circle cx="102.5" cy="67.5" r="2.8" fill="#dc2626"/>
+                <circle cx="60" cy="138.5" r="2.8" fill="#dc2626"/>
+                <circle cx="210" cy="138.5" r="2.8" fill="#dc2626"/>
+                <!-- Labels -->
+                <text x="111" y="14" font-size="12" font-style="italic" font-weight="700">S</text>
+                <text x="74" y="116" font-size="12" font-style="italic" font-weight="700">A</text>
+                <text x="14" y="170" font-size="12" font-style="italic" font-weight="700">B</text>
+                <text x="182" y="176" font-size="12" font-style="italic" font-weight="700">C</text>
+                <text x="245" y="119" font-size="12" font-style="italic" font-weight="700">D</text>
+                <text x="110" y="70" font-size="12" font-style="italic" font-weight="700" fill="#dc2626">H</text>
+                <text x="46" y="139" font-size="12" font-style="italic" font-weight="700" fill="#dc2626">I</text>
+                <text x="217" y="146" font-size="12" font-style="italic" font-weight="700" fill="#dc2626">K</text>
+            </svg>`,
+
+            // Câu 2.4: Hình lăng trụ ABC.A'B'C'
+            tf2_4: `<svg viewBox="0 0 265 185" class="w-60 sm:w-64 mx-auto my-2 bg-white rounded-xl border border-slate-200 p-1">
+                <!-- Top: A(85,22), C(240,22), B(175,65) -->
+                <!-- Bottom: A'(30,122), C'(185,122), B'(120,165) -->
+                <!-- Hidden -->
+                <line x1="30" y1="122" x2="185" y2="122" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,4"/>
+                <line x1="85" y1="22" x2="185" y2="122" stroke="#1e40af" stroke-width="1.2" stroke-dasharray="4,3"/>
+                <!-- Visible -->
+                <polygon points="85,22 240,22 175,65" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="85" y1="22" x2="30" y2="122" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="175" y1="65" x2="120" y2="165" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="240" y1="22" x2="185" y2="122" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="30" y1="122" x2="120" y2="165" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="120" y1="165" x2="185" y2="122" stroke="#0f172a" stroke-width="1.6"/>
+                <!-- Extra segments A'B, BC' -->
+                <line x1="30" y1="122" x2="175" y2="65" stroke="#1d4ed8" stroke-width="1.3"/>
+                <line x1="175" y1="65" x2="185" y2="122" stroke="#1d4ed8" stroke-width="1.3"/>
+                <!-- Labels -->
+                <text x="74" y="18" font-size="12" font-style="italic" font-weight="700">A</text>
+                <text x="172" y="57" font-size="12" font-style="italic" font-weight="700">B</text>
+                <text x="244" y="25" font-size="12" font-style="italic" font-weight="700">C</text>
+                <text x="12" y="126" font-size="12" font-style="italic" font-weight="700">A'</text>
+                <text x="115" y="180" font-size="12" font-style="italic" font-weight="700">B'</text>
+                <text x="190" y="128" font-size="12" font-style="italic" font-weight="700">C'</text>
+            </svg>`,
+
+            // Câu 2.5: Tứ diện ABCD, M, N, P trọng tâm ABD, ACD, BCD
+            tf2_5: `<svg viewBox="0 0 265 185" class="w-60 sm:w-64 mx-auto my-2 bg-white rounded-xl border border-slate-200 p-1">
+                <!-- A(125,20), B(30,115), D(240,115), C(95,168) -->
+                <!-- M(131.7,83.3), N(153.3,101), P(121.7,132.7) -->
+                <!-- Hidden -->
+                <line x1="30" y1="115" x2="240" y2="115" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4"/>
+                <polygon points="131.7,83.3 153.3,101 121.7,132.7" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+                <!-- Visible -->
+                <line x1="125" y1="20" x2="30" y2="115" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="125" y1="20" x2="95" y2="168" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="125" y1="20" x2="240" y2="115" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="30" y1="115" x2="95" y2="168" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="95" y1="168" x2="240" y2="115" stroke="#0f172a" stroke-width="1.6"/>
+                <!-- Dots -->
+                <circle cx="131.7" cy="83.3" r="3" fill="#dc2626"/>
+                <circle cx="153.3" cy="101" r="3" fill="#dc2626"/>
+                <circle cx="121.7" cy="132.7" r="3" fill="#dc2626"/>
+                <!-- Labels -->
+                <text x="121" y="14" font-size="12" font-style="italic" font-weight="700">A</text>
+                <text x="14" y="119" font-size="12" font-style="italic" font-weight="700">B</text>
+                <text x="90" y="182" font-size="12" font-style="italic" font-weight="700">C</text>
+                <text x="245" y="119" font-size="12" font-style="italic" font-weight="700">D</text>
+                <text x="137" y="83" font-size="11" font-style="italic" font-weight="700" fill="#dc2626">M</text>
+                <text x="160" y="104" font-size="11" font-style="italic" font-weight="700" fill="#dc2626">N</text>
+                <text x="108" y="144" font-size="11" font-style="italic" font-weight="700" fill="#dc2626">P</text>
+            </svg>`
+        };
+
+        /* =========================================================
+         * 2. COMPLETE QUESTION BANK FROM "ontap11.pdf" (75 QUESTIONS)
+         * ========================================================= */
+
+        // PART I: 12 Topic Groups × 5 Questions = 60 Multiple Choice Questions
+        const PART1_BANK = [
+            // --- NHÓM 1: DẤU GIÁ TRỊ LƯỢNG GIÁC ---
+            {
+                uid: "1.1", group: 1, topic: "Giá trị lượng giác",
+                text: "Cho $0 < \\alpha < \\dfrac{\\pi}{2}$. Khẳng định nào sau đây đúng?",
+                options: ["$\\cot\\left(\\alpha + \\dfrac{\\pi}{2}\\right) > 0$.", "$\\cot\\left(\\alpha + \\dfrac{\\pi}{2}\\right) \\ge 0$.", "$\\tan(\\alpha + \\pi) < 0$.", "$\\tan(\\alpha + \\pi) > 0$."],
+                correct: 3,
+                explanation: "Do $0 < \\alpha < \\dfrac{\\pi}{2} \\Rightarrow \\pi < \\alpha + \\pi < \\dfrac{3\\pi}{2}$ (góc phần tư III) nên $\\tan(\\alpha + \\pi) > 0$."
+            },
+            {
+                uid: "1.2", group: 1, topic: "Giá trị lượng giác",
+                text: "Cho $\\dfrac{\\pi}{2} < \\alpha < \\pi$. Giá trị lượng giác nào sau đây luôn dương?",
+                options: ["$\\sin(\\pi + \\alpha)$.", "$\\cos\\left(\\dfrac{\\pi}{2} - \\alpha\\right)$.", "$\\cos(-\\alpha)$.", "$\\tan(\\pi + \\alpha)$."],
+                correct: 1,
+                explanation: "Với $\\dfrac{\\pi}{2} < \\alpha < \\pi$ thì $\\sin\\alpha > 0, \\cos\\alpha < 0, \\tan\\alpha < 0$. Ta có $\\cos\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\sin\\alpha > 0$."
+            },
+            {
+                uid: "1.3", group: 1, topic: "Giá trị lượng giác",
+                text: "Cho $\\pi < \\alpha < \\dfrac{3\\pi}{2}$. Khẳng định nào sau đây đúng?",
+                options: ["$\\tan\\left(\\dfrac{3\\pi}{2} - \\alpha\\right) < 0$.", "$\\tan\\left(\\dfrac{3\\pi}{2} - \\alpha\\right) > 0$.", "$\\tan\\left(\\dfrac{3\\pi}{2} - \\alpha\\right) \\le 0$.", "$\\tan\\left(\\dfrac{3\\pi}{2} - \\alpha\\right) \\ge 0$."],
+                correct: 1,
+                explanation: "Từ $\\pi < \\alpha < \\dfrac{3\\pi}{2} \\Rightarrow 0 < \\dfrac{3\\pi}{2} - \\alpha < \\dfrac{\\pi}{2}$, suy ra $\\tan\\left(\\dfrac{3\\pi}{2} - \\alpha\\right) > 0$."
+            },
+            {
+                uid: "1.4", group: 1, topic: "Giá trị lượng giác",
+                text: "Cho $0 < \\alpha < \\dfrac{\\pi}{2}$. Mệnh đề nào sau đây <strong>sai</strong>?",
+                options: ["$\\sin(\\alpha + \\pi) < 0$.", "$\\cos(\\alpha + \\pi) < 0$.", "$\\tan(\\pi - \\alpha) > 0$.", "$\\cot(\\pi - \\alpha) < 0$."],
+                correct: 2,
+                explanation: "Ta có $\\tan(\\pi - \\alpha) = -\\tan\\alpha < 0$ với mọi $\\alpha \\in \\left(0; \\dfrac{\\pi}{2}\\right)$, nên khẳng định $\\tan(\\pi - \\alpha) > 0$ là sai."
+            },
+            {
+                uid: "1.5", group: 1, topic: "Giá trị lượng giác",
+                text: "Cho $\\dfrac{7\\pi}{4} < \\alpha < 2\\pi$. Khẳng định nào sau đây đúng?",
+                options: ["$\\cos\\alpha > 0$.", "$\\sin\\alpha > 0$.", "$\\tan\\alpha > 0$.", "$\\cot\\alpha > 0$."],
+                correct: 0,
+                explanation: "Vì $\\dfrac{7\\pi}{4} < \\alpha < 2\\pi$ nên $\\alpha$ thuộc cung phần tư thứ IV, do đó $\\cos\\alpha > 0$."
+            },
+
+            // --- NHÓM 2: CÔNG THỨC BIẾN ĐỔI LƯỢNG GIÁC ---
+            {
+                uid: "2.1", group: 2, topic: "Công thức lượng giác",
+                text: "Tính $\\sin 105^\\circ$, ta được:",
+                options: ["$\\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$.", "$-\\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$.", "$\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$.", "$-\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$."],
+                correct: 2,
+                explanation: "$\\sin 105^\\circ = \\sin(60^\\circ + 45^\\circ) = \\sin 60^\\circ\\cos 45^\\circ + \\cos 60^\\circ\\sin 45^\\circ = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$."
+            },
+            {
+                uid: "2.2", group: 2, topic: "Công thức lượng giác",
+                text: "Tính $\\tan 105^\\circ$, ta được:",
+                options: ["$-(2 + \\sqrt{3})$.", "$2 + \\sqrt{3}$.", "$2 - \\sqrt{3}$.", "$-(2 - \\sqrt{3})$."],
+                correct: 0,
+                explanation: "$\\tan 105^\\circ = \\tan(60^\\circ + 45^\\circ) = \\dfrac{\\sqrt{3} + 1}{1 - \\sqrt{3}} = -(2 + \\sqrt{3})$."
+            },
+            {
+                uid: "2.3", group: 2, topic: "Công thức lượng giác",
+                text: "Rút gọn biểu thức $\\cos 54^\\circ\\cos 4^\\circ - \\cos 36^\\circ\\cos 86^\\circ$, ta được:",
+                options: ["$\\cos 50^\\circ$.", "$\\cos 58^\\circ$.", "$\\sin 50^\\circ$.", "$\\sin 58^\\circ$."],
+                correct: 1,
+                explanation: "$\\cos 54^\\circ\\cos 4^\\circ - \\sin 54^\\circ\\sin 4^\\circ = \\cos(54^\\circ + 4^\\circ) = \\cos 58^\\circ$."
+            },
+            {
+                uid: "2.4", group: 2, topic: "Công thức lượng giác",
+                text: "Rút gọn biểu thức $\\cos\\left(x + \\dfrac{\\pi}{4}\\right) - \\cos\\left(x - \\dfrac{\\pi}{4}\\right)$, ta được:",
+                options: ["$\\sqrt{2}\\sin x$.", "$-\\sqrt{2}\\sin x$.", "$\\sqrt{2}\\cos x$.", "$-\\sqrt{2}\\cos x$."],
+                correct: 1,
+                explanation: "$\\cos\\left(x + \\dfrac{\\pi}{4}\\right) - \\cos\\left(x - \\dfrac{\\pi}{4}\\right) = -2\\sin x\\sin\\dfrac{\\pi}{4} = -\\sqrt{2}\\sin x$."
+            },
+            {
+                uid: "2.5", group: 2, topic: "Công thức lượng giác",
+                text: "Giá trị của biểu thức $\\cos\\dfrac{37\\pi}{12}$ bằng:",
+                options: ["$\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$.", "$\\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$.", "$-\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$.", "$\\dfrac{\\sqrt{2} - \\sqrt{6}}{4}$."],
+                correct: 2,
+                explanation: "$\\cos\\dfrac{37\\pi}{12} = \\cos\\left(3\\pi + \\dfrac{\\pi}{12}\\right) = -\\cos\\dfrac{\\pi}{12} = -\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$."
+            },
+
+            // --- NHÓM 3: TÍNH GIÁ TRỊ & RÚT GỌN BIỂU THỨC LƯỢNG GIÁC ---
+            {
+                uid: "3.1", group: 3, topic: "Biến đổi lượng giác",
+                text: "Cho $\\sin\\alpha = \\dfrac{3}{5}$ và $\\dfrac{\\pi}{2} < \\alpha < \\pi$. Giá trị của $\\cos\\alpha$ là:",
+                options: ["$-\\dfrac{4}{5}$.", "$\\dfrac{4}{5}$.", "$\\pm\\dfrac{4}{5}$.", "$\\dfrac{16}{25}$."],
+                correct: 0,
+                explanation: "$\\cos^2\\alpha = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$. Vì $\\dfrac{\\pi}{2} < \\alpha < \\pi$ nên $\\cos\\alpha = -\\dfrac{4}{5}$."
+            },
+            {
+                uid: "3.2", group: 3, topic: "Biến đổi lượng giác",
+                text: "Rút gọn biểu thức $A = \\cos\\alpha + \\cos\\left(\\alpha + \\dfrac{2\\pi}{3}\\right) + \\cos\\left(\\alpha - \\dfrac{2\\pi}{3}\\right)$, ta được:",
+                options: ["$-\\sin\\alpha$.", "$\\sin\\alpha$.", "$\\cos\\alpha$.", "$0$."],
+                correct: 3,
+                explanation: "$A = \\cos\\alpha + 2\\cos\\alpha\\cos\\dfrac{2\\pi}{3} = \\cos\\alpha + 2\\cos\\alpha\\left(-\\dfrac{1}{2}\\right) = 0$."
+            },
+            {
+                uid: "3.3", group: 3, topic: "Biến đổi lượng giác",
+                text: "Cho $\\sin x = \\dfrac{2}{3}$. Giá trị của biểu thức $A = \\cos 2x + 1$ bằng:",
+                options: ["$\\dfrac{10}{9}$.", "$\\dfrac{26}{9}$.", "$\\dfrac{10}{3}$.", "$-\\dfrac{2}{3}$."],
+                correct: 0,
+                explanation: "$A = (1 - 2\\sin^2 x) + 1 = 2 - 2\\left(\\dfrac{2}{3}\\right)^2 = 2 - \\dfrac{8}{9} = \\dfrac{10}{9}$."
+            },
+            {
+                uid: "3.4", group: 3, topic: "Biến đổi lượng giác",
+                text: "Cho hai góc nhọn $a$ và $b$. Biết $\\cos a = \\dfrac{1}{3},\\ \\cos b = \\dfrac{1}{4}$. Giá trị $\\cos(a + b)\\cdot\\cos(a - b)$ bằng:",
+                options: ["$-\\dfrac{113}{144}$.", "$-\\dfrac{115}{144}$.", "$-\\dfrac{117}{144}$.", "$-\\dfrac{119}{144}$."],
+                correct: 3,
+                explanation: "$\\cos(a+b)\\cos(a-b) = \\dfrac{1}{2}(\\cos 2a + \\cos 2b) = \\cos^2 a + \\cos^2 b - 1 = \\dfrac{1}{9} + \\dfrac{1}{16} - 1 = -\\dfrac{119}{144}$."
+            },
+            {
+                uid: "3.5", group: 3, topic: "Biến đổi lượng giác",
+                text: "Biểu thức $A = \\dfrac{2\\cos^2 2a + \\sqrt{3}\\sin 4a - 1}{2\\sin^2 2a + \\sqrt{3}\\sin 4a - 1}$ có kết quả rút gọn là:",
+                options: [
+                    "$A = \\dfrac{\\cos\\left(4a + \\frac{\\pi}{6}\\right)}{\\cos\\left(4a - \\frac{\\pi}{6}\\right)}$.",
+                    "$A = \\dfrac{\\cos\\left(4a - \\frac{\\pi}{6}\\right)}{\\cos\\left(4a + \\frac{\\pi}{6}\\right)}$.",
+                    "$A = \\dfrac{\\sin\\left(4a + \\frac{\\pi}{6}\\right)}{\\sin\\left(4a - \\frac{\\pi}{6}\\right)}$.",
+                    "$A = \\dfrac{\\sin\\left(4a - \\frac{\\pi}{6}\\right)}{\\sin\\left(4a + \\frac{\\pi}{6}\\right)}$."
+                ],
+                correct: 2,
+                explanation: "$A = \\dfrac{\\cos 4a + \\sqrt{3}\\sin 4a}{\\sqrt{3}\\sin 4a - \\cos 4a} = \\dfrac{\\frac{1}{2}\\cos 4a + \\frac{\\sqrt{3}}{2}\\sin 4a}{\\frac{\\sqrt{3}}{2}\\sin 4a - \\frac{1}{2}\\cos 4a} = \\dfrac{\\sin\\left(4a + \\frac{\\pi}{6}\\right)}{\\sin\\left(4a - \\frac{\\pi}{6}\\right)}$."
+            },
+
+            // --- NHÓM 4: PHƯƠNG TRÌNH LƯỢNG GIÁC CƠ BẢN ---
+            {
+                uid: "4.1", group: 4, topic: "Phương trình lượng giác",
+                text: "Phương trình $\\cos\\left(x + \\dfrac{\\pi}{3}\\right) = 1$ có nghiệm là:",
+                options: [
+                    "$x = -\\dfrac{\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$.",
+                    "$x = -\\dfrac{\\pi}{3} + k\\pi\\ (k \\in \\mathbb{Z})$.",
+                    "$x = -\\dfrac{5\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$.",
+                    "$x = \\dfrac{\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$."
+                ],
+                correct: 0,
+                explanation: "$\\cos\\left(x + \\dfrac{\\pi}{3}\\right) = 1 \\Leftrightarrow x + \\dfrac{\\pi}{3} = k2\\pi \\Leftrightarrow x = -\\dfrac{\\pi}{3} + k2\\pi\\ (k \\in \\mathbb{Z})$."
+            },
+            {
+                uid: "4.2", group: 4, topic: "Phương trình lượng giác",
+                text: "Số nghiệm trên đoạn $[0; 3\\pi]$ của phương trình $\\sin 2x = 2\\cos x$ là:",
+                options: ["$4$.", "$3$.", "$2$.", "$1$."],
+                correct: 1,
+                explanation: "$2\\cos x(\\sin x - 1) = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi$. Trên $[0; 3\\pi]$ có $3$ nghiệm ứng với $k \\in \\{0; 1; 2\\}$."
+            },
+            {
+                uid: "4.3", group: 4, topic: "Phương trình lượng giác",
+                text: "Cho góc lượng giác $(OU, OV)$ có số đo $\\dfrac{2024\\pi}{3}$ và góc lượng giác $(OU, OW)$ có số đo $\\dfrac{2025\\pi}{2}$. Số đo của góc lượng giác $(OV, OW)$ là:",
+                options: [
+                    "$\\dfrac{10123\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$.",
+                    "$\\dfrac{2027\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$.",
+                    "$-\\dfrac{2027\\pi}{6} + k2\\pi\\ (k \\in \\mathbb{Z})$.",
+                    "$\\dfrac{2027\\pi}{6}$."
+                ],
+                correct: 1,
+                explanation: "Theo hệ thức Chasles: $(OV, OW) = (OU, OW) - (OU, OV) + k2\\pi = \\dfrac{2025\\pi}{2} - \\dfrac{2024\\pi}{3} + k2\\pi = \\dfrac{2027\\pi}{6} + k2\\pi$."
+            },
+            {
+                uid: "4.4", group: 4, topic: "Phương trình lượng giác",
+                text: "Cho góc $\\alpha$ thỏa mãn $\\cot\\alpha = \\dfrac{3}{4}$ và $0^\\circ < \\alpha < 90^\\circ$. Khẳng định nào sau đây đúng?",
+                options: ["$\\cos\\alpha = \\dfrac{4}{5}$.", "$\\sin\\alpha = \\dfrac{4}{5}$.", "$\\sin\\alpha = -\\dfrac{4}{5}$.", "$\\cos\\alpha = -\\dfrac{4}{5}$."],
+                correct: 1,
+                explanation: "$1 + \\cot^2\\alpha = \\dfrac{1}{\\sin^2\\alpha} \\Rightarrow \\sin^2\\alpha = \\dfrac{16}{25}$. Vì $0^\\circ < \\alpha < 90^\\circ$ nên $\\sin\\alpha = \\dfrac{4}{5}$."
+            },
+            {
+                uid: "4.5", group: 4, topic: "Phương trình lượng giác",
+                text: "Với $x \\in [-\\pi; \\pi]$, phương trình $\\cos x = \\dfrac{\\sqrt{3}}{2}$ có bao nhiêu nghiệm?",
+                options: ["$1$.", "$2$.", "$3$.", "$4$."],
+                correct: 1,
+                explanation: "Nghiệm là $x = \\pm\\dfrac{\\pi}{6} + k2\\pi$. Trong $[-\\pi; \\pi]$ có đúng $2$ nghiệm là $x = -\\dfrac{\\pi}{6}$ và $x = \\dfrac{\\pi}{6}$."
+            },
+
+            // --- NHÓM 5: DÃY SỐ ---
+            {
+                uid: "5.1", group: 5, topic: "Dãy số",
+                text: "Trong các dãy số sau, dãy số nào là dãy số <strong>hữu hạn</strong>?",
+                options: ["$1; 2; 4; 8; 16; 36$.", "$1; 2; 8; 16; 24; 54; \\dots$", "$u_n = 2^n + 1\\ (n \\in \\mathbb{N}^*)$.", "$u_n = 2^n\\ (n \\in \\mathbb{N}^*)$."],
+                correct: 0,
+                explanation: "Dãy $1; 2; 4; 8; 16; 36$ có đúng $6$ số hạng nên là dãy số hữu hạn."
+            },
+            {
+                uid: "5.2", group: 5, topic: "Dãy số",
+                text: "Trong các dãy số sau, dãy số nào là dãy số <strong>vô hạn</strong>?",
+                options: ["$1; 2; 4; 8; 16; 36$.", "$1; 2; 8; 16; 24; 54$.", "$u_n = 2^n + 1\\ (n \\in \\mathbb{N}^*)$.", "$u_n = 2n + 1\\ (n \\in \\mathbb{Z},\\ 2 < n < 10)$."],
+                correct: 2,
+                explanation: "Dãy $u_n = 2^n + 1$ xác định với mọi $n \\in \\mathbb{N}^*$ có vô số số hạng."
+            },
+            {
+                uid: "5.3", group: 5, topic: "Dãy số",
+                text: "Trong các dãy số $(u_n)$ sau, dãy số nào là <strong>dãy số giảm</strong>?",
+                options: ["$u_n = \\dfrac{3n - 1}{n + 1}$.", "$u_n = n^3$.", "$u_n = \\dfrac{1}{3^{n + 1}}$.", "$u_n = \\sqrt{n}$."],
+                correct: 2,
+                explanation: "Với $u_n = \\dfrac{1}{3^{n+1}} > 0$, ta có $\\dfrac{u_{n+1}}{u_n} = \\dfrac{1}{3} < 1 \\Rightarrow u_{n+1} < u_n$ với mọi $n \\in \\mathbb{N}^*$, nên dãy giảm."
+            },
+            {
+                uid: "5.4", group: 5, topic: "Dãy số",
+                text: "Trong các dãy số $(u_n)$ sau đây, dãy số nào là <strong>dãy số giảm</strong>?",
+                options: ["$u_n = \\sqrt{n},\\ \\forall n \\in \\mathbb{N}^*$.", "$u_n = \\dfrac{2n - 7}{n + 3},\\ \\forall n \\in \\mathbb{N}^*$.", "$u_n = 7n - 1,\\ \\forall n \\in \\mathbb{N}^*$.", "$u_n = 1 - 2^n,\\ \\forall n \\in \\mathbb{N}^*$."],
+                correct: 3,
+                explanation: "Ta có $u_{n+1} - u_n = (1 - 2^{n+1}) - (1 - 2^n) = -2^n < 0,\\ \\forall n \\in \\mathbb{N}^*$ nên dãy giảm."
+            },
+            {
+                uid: "5.5", group: 5, topic: "Dãy số",
+                text: "Cho dãy số $(u_n)$ với $u_n = \\dfrac{n + 2023}{2023n + 1}\\ (n \\in \\mathbb{N}^*)$. Chọn khẳng định đúng:",
+                options: [
+                    "Dãy $(u_n)$ bị chặn dưới nhưng không bị chặn trên.",
+                    "Dãy $(u_n)$ bị chặn.",
+                    "Dãy $(u_n)$ không bị chặn trên, không bị chặn dưới.",
+                    "Dãy $(u_n)$ bị chặn trên nhưng không bị chặn dưới."
+                ],
+                correct: 1,
+                explanation: "Vì $0 < u_n \\le u_1 = 1$ với mọi $n \\in \\mathbb{N}^*$ nên dãy $(u_n)$ vừa bị chặn trên vừa bị chặn dưới (bị chặn)."
+            },
+
+            // --- NHÓM 6: MẪU SỐ LIỆU GHÉP NHÓM ---
+            {
+                uid: "6.1", group: 6, topic: "Mẫu số liệu ghép nhóm",
+                text: "Trong mẫu số liệu ghép nhóm, mỗi nhóm số liệu thường được cho dưới dạng một nửa khoảng $[a; b)$. Khẳng định nào sau đây là đúng về giá trị $a$ và $b$?",
+                options: [
+                    "$a$ là giá trị nhỏ nhất, $b$ là giá trị lớn nhất của cả mẫu số liệu.",
+                    "$a$ là đầu mút trái (giới hạn dưới), $b$ là đầu mút phải (giới hạn trên) của nhóm đó.",
+                    "$a$ và $b$ lần lượt là số lượng phần tử nhỏ nhất và lớn nhất có trong nhóm.",
+                    "$a$ và $b$ bắt buộc phải là các số nguyên dương."
+                ],
+                correct: 1,
+                explanation: "Trong nhóm $[a; b)$, $a$ gọi là đầu mút trái và $b$ gọi là đầu mút phải của nhóm."
+            },
+            {
+                uid: "6.2", group: 6, topic: "Mẫu số liệu ghép nhóm",
+                text: "Cho mẫu số liệu ghép nhóm về thời gian tự học (giờ/tuần) của một nhóm học sinh:<br><table class='w-full text-xs border-collapse border border-slate-300 my-2 text-center'><tr class='bg-slate-100'><th class='border border-slate-300 p-1.5'>Thời gian (giờ)</th><th class='border border-slate-300 p-1.5'>$[0; 2)$</th><th class='border border-slate-300 p-1.5'>$[2; 4)$</th><th class='border border-slate-300 p-1.5'>$[4; 6)$</th><th class='border border-slate-300 p-1.5'>$[6; 8)$</th></tr><tr><td class='border border-slate-300 p-1.5 font-semibold'>Số học sinh</td><td class='border border-slate-300 p-1.5'>3</td><td class='border border-slate-300 p-1.5'>8</td><td class='border border-slate-300 p-1.5'>12</td><td class='border border-slate-300 p-1.5'>5</td></tr></table>Tần số (số học sinh) của nhóm số liệu $[4; 6)$ là bao nhiêu?",
+                options: ["$3$.", "$8$.", "$12$.", "$5$."],
+                correct: 2,
+                explanation: "Đọc trực tiếp từ bảng: ứng với nhóm $[4; 6)$, số học sinh là $12$."
+            },
+            {
+                uid: "6.3", group: 6, topic: "Mẫu số liệu ghép nhóm",
+                text: "Giá trị đại diện của một nhóm số liệu $[a; b)$ được tính theo công thức nào sau đây?",
+                options: ["$x = b - a$.", "$x = b + a$.", "$x = \\dfrac{a + b}{2}$.", "$x = \\sqrt{ab}$."],
+                correct: 2,
+                explanation: "Giá trị đại diện của nhóm $[a; b)$ là trung bình cộng hai đầu mút: $x = \\dfrac{a + b}{2}$."
+            },
+            {
+                uid: "6.4", group: 6, topic: "Mẫu số liệu ghép nhóm",
+                text: "Cho bảng tần số ghép nhóm về chiều cao của một số cây con sau 1 tháng gieo mầm:<br><table class='w-full text-xs border-collapse border border-slate-300 my-2 text-center'><tr class='bg-slate-100'><th class='border border-slate-300 p-1.5'>Chiều cao (cm)</th><th class='border border-slate-300 p-1.5'>$[5; 10)$</th><th class='border border-slate-300 p-1.5'>$[10; 15)$</th><th class='border border-slate-300 p-1.5'>$[15; 20)$</th></tr><tr><td class='border border-slate-300 p-1.5 font-semibold'>Số lượng cây</td><td class='border border-slate-300 p-1.5'>15</td><td class='border border-slate-300 p-1.5'>20</td><td class='border border-slate-300 p-1.5'>10</td></tr></table>Nhóm chứa các cây con có chiều cao từ $10\\text{ cm}$ đến dưới $15\\text{ cm}$ là nhóm nào?",
+                options: ["$[5; 10)$.", "$[10; 15)$.", "$[15; 20)$.", "Cả 3 nhóm trên."],
+                correct: 1,
+                explanation: "Các giá trị $x$ thỏa $10 \\le x < 15$ thuộc nửa khoảng $[10; 15)$."
+            },
+            {
+                uid: "6.5", group: 6, topic: "Mẫu số liệu ghép nhóm",
+                text: "Tổng cỡ mẫu $n$ của một mẫu số liệu ghép nhóm được tính bằng cách nào?",
+                options: [
+                    "Bằng số lượng các nhóm có trong bảng.",
+                    "Bằng giá trị đại diện của nhóm cuối cùng.",
+                    "Bằng độ dài của một nhóm bất kỳ.",
+                    "Bằng tổng tần số của tất cả các nhóm số liệu."
+                ],
+                correct: 3,
+                explanation: "Cỡ mẫu $n = m_1 + m_2 + \\dots + m_k$ là tổng tần số của tất cả các nhóm."
+            },
+
+            // --- NHÓM 7: QUAN HỆ LIÊN THUỘC ---
+            {
+                uid: "7.1", group: 7, topic: "Điểm, đường thẳng, mặt phẳng",
+                text: "Nếu điểm $A$ thuộc mặt phẳng $(P)$, kí hiệu nào sau đây đúng?",
+                options: ["$A \\in (P)$.", "$A \\subset (P)$.", "$(P) \\in A$.", "$A \\cap (P)$."],
+                correct: 0,
+                explanation: "Điểm thuộc mặt phẳng được kí hiệu là $A \\in (P)$."
+            },
+            {
+                uid: "7.2", group: 7, topic: "Điểm, đường thẳng, mặt phẳng",
+                text: "Kí hiệu nào sau đây thường dùng để đặt tên một mặt phẳng?",
+                options: ["$[P]$.", "$P$.", "$(P)$.", "$\\{P\\}$."],
+                correct: 2,
+                explanation: "Mặt phẳng thường được kí hiệu bằng chữ cái in hoa đặt trong ngoặc đơn, ví dụ $(P)$."
+            },
+            {
+                uid: "7.3", group: 7, topic: "Điểm, đường thẳng, mặt phẳng",
+                text: "Cho $A \\in (P)$ và $B \\notin (P)$. Đường thẳng $d$ đi qua hai điểm $A$ và $B$. Khẳng định nào đúng?",
+                options: ["$d \\subset (P)$.", "$d = (P)$.", "$d \\not\\subset (P)$.", "$B \\in (P)$."],
+                correct: 2,
+                explanation: "Vì $B \\in d$ nhưng $B \\notin (P)$ nên đường thẳng $d$ không nằm trong mặt phẳng $(P)$, tức là $d \\not\\subset (P)$."
+            },
+            {
+                uid: "7.4", group: 7, topic: "Điểm, đường thẳng, mặt phẳng",
+                text: "Cho hai điểm phân biệt $A, B \\in (P)$. Quan hệ đúng giữa đường thẳng $AB$ và mặt phẳng $(P)$ là:",
+                options: [
+                    "Đường thẳng $AB$ chỉ có điểm $A$ thuộc $(P)$.",
+                    "Đường thẳng $AB$ không có điểm chung với $(P)$.",
+                    "Đường thẳng $AB$ chỉ có điểm $B$ thuộc $(P)$.",
+                    "$AB \\subset (P)$."
+                ],
+                correct: 3,
+                explanation: "Theo tính chất thừa nhận, nếu một đường thẳng có hai điểm phân biệt thuộc một mặt phẳng thì mọi điểm của đường thẳng đều thuộc mặt phẳng đó, tức $AB \\subset (P)$."
+            },
+            {
+                uid: "7.5", group: 7, topic: "Điểm, đường thẳng, mặt phẳng",
+                text: "Qua ba điểm không thẳng hàng có bao nhiêu mặt phẳng?",
+                options: ["$0$.", "$2$.", "$1$.", "Vô số."],
+                correct: 2,
+                explanation: "Qua ba điểm không thẳng hàng có một và chỉ một mặt phẳng."
+            },
+
+            // --- NHÓM 8: VỊ TRÍ TƯƠNG ĐỐI HAI ĐƯỜNG THẲNG (LÝ THUYẾT) ---
+            {
+                uid: "8.1", group: 8, topic: "Hai đường thẳng trong không gian",
+                text: "Trong các mệnh đề sau, mệnh đề nào <strong>sai</strong>?",
+                options: [
+                    "Hai đường thẳng không có điểm chung thì chéo nhau.",
+                    "Hai đường thẳng chéo nhau thì không có điểm chung.",
+                    "Hai đường thẳng phân biệt không cắt nhau và không song song thì chéo nhau.",
+                    "Hai đường thẳng phân biệt không chéo nhau thì hoặc cắt nhau hoặc song song."
+                ],
+                correct: 0,
+                explanation: "Hai đường thẳng không có điểm chung có thể song song hoặc chéo nhau, nên khẳng định “thì chéo nhau” là sai."
+            },
+            {
+                uid: "8.2", group: 8, topic: "Hai đường thẳng trong không gian",
+                text: "Trong các mệnh đề sau, mệnh đề nào <strong>đúng</strong>?",
+                options: [
+                    "Hai đường thẳng có một điểm chung thì chúng có vô số điểm chung khác.",
+                    "Hai đường thẳng song song khi và chỉ khi chúng không có điểm chung.",
+                    "Hai đường thẳng song song khi và chỉ khi chúng không đồng phẳng.",
+                    "Hai đường thẳng chéo nhau khi và chỉ khi chúng không đồng phẳng."
+                ],
+                correct: 3,
+                explanation: "Theo định nghĩa, hai đường thẳng chéo nhau khi và chỉ khi chúng không cùng nằm trong một mặt phẳng (không đồng phẳng)."
+            },
+            {
+                uid: "8.3", group: 8, topic: "Hai đường thẳng trong không gian",
+                text: "Trong các mệnh đề sau, mệnh đề nào <strong>đúng</strong>?",
+                options: [
+                    "Hai đường thẳng cùng song song với một đường thẳng thứ ba thì song song với nhau.",
+                    "Hai đường thẳng cùng song song với một đường thẳng thứ ba thì trùng nhau.",
+                    "Hai đường thẳng cùng song song với một đường thẳng thứ ba thì song song với nhau hoặc trùng nhau.",
+                    "Hai đường thẳng cùng song song với một đường thẳng thứ ba thì lần lượt nằm trên hai mặt phẳng song song."
+                ],
+                correct: 2,
+                explanation: "Nếu hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì chúng song song; nếu chưa nói phân biệt thì chúng song song hoặc trùng nhau."
+            },
+            {
+                uid: "8.4", group: 8, topic: "Hai đường thẳng trong không gian",
+                text: "Trong các khẳng định sau, khẳng định nào <strong>đúng</strong>?",
+                options: [
+                    "Hai đường thẳng chéo nhau thì chúng có điểm chung.",
+                    "Hai đường thẳng không có điểm chung là hai đường thẳng song song hoặc chéo nhau.",
+                    "Hai đường thẳng song song với nhau khi chúng ở trên cùng một mặt phẳng.",
+                    "Khi hai đường thẳng ở trên hai mặt phẳng phân biệt thì hai đường thẳng đó chéo nhau."
+                ],
+                correct: 1,
+                explanation: "Hai đường thẳng không có điểm chung thì có thể đồng phẳng (song song) hoặc không đồng phẳng (chéo nhau)."
+            },
+            {
+                uid: "8.5", group: 8, topic: "Hai đường thẳng trong không gian",
+                text: "Cho hai đường thẳng chéo nhau $a$ và $b$. Lấy $A, B \\in a$ ($A \\ne B$) và $C, D \\in b$ ($C \\ne D$). Khẳng định nào sau đây đúng về hai đường thẳng $AD$ và $BC$?",
+                options: ["Có thể song song hoặc cắt nhau.", "Cắt nhau.", "Song song với nhau.", "Chéo nhau."],
+                correct: 3,
+                explanation: "Nếu $AD$ và $BC$ đồng phẳng thì 4 điểm $A, B, C, D$ đồng phẳng, dẫn đến $a, b$ đồng phẳng (trái giả thiết $a, b$ chéo nhau). Vậy $AD$ và $BC$ chéo nhau."
+            },
+
+            // --- NHÓM 9: VỊ TRÍ TƯƠNG ĐỐI TRONG HÌNH CHÓP, TỨ DIỆN ---
+            {
+                uid: "9.1", group: 9, topic: "Hình chóp & Tứ diện",
+                text: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Hai đường thẳng $SA$ và $CD$:",
+                options: ["Cắt nhau.", "Song song.", "Chéo nhau.", "Trùng nhau."],
+                correct: 2,
+                explanation: "$CD \\subset (ABCD)$, $SA$ cắt $(ABCD)$ tại $A \\notin CD$ nên $SA$ và $CD$ chéo nhau."
+            },
+            {
+                uid: "9.2", group: 9, topic: "Hình chóp & Tứ diện",
+                text: "Cho tứ diện $ABCD$. Đường thẳng $AB$ và đường thẳng $CD$:",
+                options: ["Cắt nhau.", "Song song.", "Chéo nhau.", "Trùng nhau."],
+                correct: 2,
+                explanation: "Trong tứ diện $ABCD$, các cặp cạnh đối diện như $AB$ và $CD$ luôn chéo nhau."
+            },
+            {
+                uid: "9.3", group: 9, topic: "Hình chóp & Tứ diện",
+                text: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với $AB$ và $CD$ là hai cạnh đáy. Khẳng định nào sau đây đúng?",
+                options: ["$AB$ và $CD$ chéo nhau.", "$AB$ và $CD$ song song.", "$AB$ và $CD$ cắt nhau.", "$AB$ và $CD$ trùng nhau."],
+                correct: 1,
+                explanation: "Vì $ABCD$ là hình thang có hai đáy $AB$ và $CD$ nên $AB \\parallel CD$."
+            },
+            {
+                uid: "9.4", group: 9, topic: "Hình chóp & Tứ diện",
+                text: "Cho hình chóp $S.ABCD$. Hai đường thẳng $SA$ và $SC$:",
+                options: ["Chéo nhau.", "Song song.", "Cắt nhau tại $S$.", "Trùng nhau."],
+                correct: 2,
+                explanation: "$SA$ và $SC$ là hai cạnh bên phân biệt có chung đỉnh $S$ nên chúng cắt nhau tại $S$."
+            },
+            {
+                uid: "9.5", group: 9, topic: "Hình chóp & Tứ diện",
+                text: "Trong không gian, khẳng định nào sau đây <strong>sai</strong>?",
+                options: [
+                    "Hai đường thẳng không có điểm chung thì song song hoặc chéo nhau.",
+                    "Hai đường thẳng chéo nhau thì không có điểm chung.",
+                    "Hai đường thẳng cắt nhau thì cùng nằm trong một mặt phẳng.",
+                    "Hai đường thẳng không có điểm chung thì luôn song song với nhau."
+                ],
+                correct: 3,
+                explanation: "Hai đường thẳng không có điểm chung có thể chéo nhau, không nhất thiết luôn song song."
+            },
+
+            // --- NHÓM 10: HAI MẶT PHẲNG SONG SONG ---
+            {
+                uid: "10.1", group: 10, topic: "Hai mặt phẳng song song",
+                text: "Hai mặt phẳng phân biệt được gọi là song song với nhau nếu chúng:",
+                options: ["Không có điểm chung.", "Có đúng một điểm chung.", "Có vô số điểm chung.", "Có một đường thẳng chung."],
+                correct: 0,
+                explanation: "Theo định nghĩa, hai mặt phẳng song song là hai mặt phẳng không có điểm chung."
+            },
+            {
+                uid: "10.2", group: 10, topic: "Hai mặt phẳng song song",
+                text: "Nếu mặt phẳng $(\\alpha)$ chứa hai đường thẳng cắt nhau $a, b$ và hai đường thẳng này cùng song song với mặt phẳng $(\\beta)$ thì hai mặt phẳng $(\\alpha)$ và $(\\beta)$:",
+                options: ["Trùng nhau.", "Cắt nhau.", "Song song với nhau.", "Vuông góc với nhau."],
+                correct: 2,
+                explanation: "Đây là định lí dấu hiệu nhận biết hai mặt phẳng song song."
+            },
+            {
+                uid: "10.3", group: 10, topic: "Hai mặt phẳng song song",
+                text: "Cho hình hộp $ABCD.A'B'C'D'$. Mặt phẳng $(ABB'A')$ song song với mặt phẳng nào dưới đây?",
+                options: ["$(ABCD)$.", "$(CDD'C')$.", "$(ADD'A')$.", "$(BCC'B')$."],
+                correct: 1,
+                explanation: "Trong hình hộp, hai mặt đối diện song song nhau nên $(ABB'A') \\parallel (CDD'C')$."
+            },
+            {
+                uid: "10.4", group: 10, topic: "Hai mặt phẳng song song",
+                text: "Qua một điểm $M$ nằm ngoài mặt phẳng $(\\alpha)$, có bao nhiêu mặt phẳng song song với mặt phẳng $(\\alpha)$?",
+                options: ["Vô số.", "$0$.", "$2$.", "$1$."],
+                correct: 3,
+                explanation: "Qua một điểm nằm ngoài một mặt phẳng cho trước có một và chỉ một mặt phẳng song song với mặt phẳng đó."
+            },
+            {
+                uid: "10.5", group: 10, topic: "Hai mặt phẳng song song",
+                text: "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Khẳng định nào sau đây đúng?",
+                options: [
+                    "$(ABC) \\parallel (A'B'C')$.",
+                    "$(ABC) \\parallel (ABB'A')$.",
+                    "$(ACC'A') \\parallel (BCC'B')$.",
+                    "$(A'B'C') \\parallel (BCC'B')$."
+                ],
+                correct: 0,
+                explanation: "Hai mặt đáy của hình lăng trụ luôn song song với nhau: $(ABC) \\parallel (A'B'C')$."
+            },
+
+            // --- NHÓM 11: PHÉP CHIẾU SONG SONG ---
+            {
+                uid: "11.1", group: 11, topic: "Phép chiếu song song",
+                text: "Cho mặt phẳng $(\\alpha)$ và đường thẳng $\\Delta$ cắt $(\\alpha)$. Với mỗi điểm $M$ trong không gian, vẽ đường thẳng đi qua $M$ và song song hoặc trùng với $\\Delta$, cắt $(\\alpha)$ tại $M'$. Khi đó, mặt phẳng $(\\alpha)$ được gọi là:",
+                options: ["Mặt phẳng chiếu.", "Phương chiếu.", "Hình chiếu song song.", "Mặt phẳng đối xứng."],
+                correct: 0,
+                explanation: "Trong phép chiếu song song, $(\\alpha)$ gọi là mặt phẳng chiếu, còn $\\Delta$ gọi là phương chiếu."
+            },
+            {
+                uid: "11.2", group: 11, topic: "Phép chiếu song song",
+                text: "Hình chiếu song song của một đường thẳng (không song song và không trùng với phương chiếu) qua phép chiếu song song lên mặt phẳng $(\\alpha)$ là:",
+                options: ["Một điểm.", "Một đường thẳng.", "Một đoạn thẳng.", "Một đường tròn."],
+                correct: 1,
+                explanation: "Phép chiếu song song biến đường thẳng (không song song/trùng phương chiếu) thành một đường thẳng."
+            },
+            {
+                uid: "11.3", group: 11, topic: "Phép chiếu song song",
+                text: "Qua phép chiếu song song, hình chiếu của hai đường thẳng song song (không song song và không trùng với phương chiếu) là:",
+                options: [
+                    "Hai đường thẳng cắt nhau.",
+                    "Hai đường thẳng chéo nhau.",
+                    "Hai đường thẳng song song hoặc trùng nhau.",
+                    "Hai điểm phân biệt."
+                ],
+                correct: 2,
+                explanation: "Theo tính chất phép chiếu song song, hình chiếu của hai đường thẳng song song là hai đường thẳng song song hoặc trùng nhau."
+            },
+            {
+                uid: "11.4", group: 11, topic: "Phép chiếu song song",
+                text: "Tính chất nào sau đây <strong>không được bảo toàn</strong> qua phép chiếu song song?",
+                options: [
+                    "Tính thẳng hàng của ba điểm (không nằm trên đường thẳng song song phương chiếu).",
+                    "Thứ tự của ba điểm thẳng hàng.",
+                    "Tỉ số độ dài của hai đoạn thẳng nằm trên hai đường thẳng song song.",
+                    "Độ dài của một đoạn thẳng bất kì."
+                ],
+                correct: 3,
+                explanation: "Phép chiếu song song bảo toàn tính thẳng hàng, thứ tự điểm và tỉ số độ dài trên các đường song song, nhưng không bảo toàn độ dài đoạn thẳng."
+            },
+            {
+                uid: "11.5", group: 11, topic: "Phép chiếu song song",
+                text: "Hình biểu diễn của một hình bình hành qua phép chiếu song song (với mặt phẳng chứa hình bình hành không song song với phương chiếu) là hình gì?",
+                options: ["Hình thang.", "Hình bình hành.", "Hình tam giác.", "Một đoạn thẳng."],
+                correct: 1,
+                explanation: "Do bảo toàn tính song song giữa hai cặp cạnh đối nên hình biểu diễn của hình bình hành là một hình bình hành."
+            },
+
+            // --- NHÓM 12: GIỚI HẠN DÃY SỐ ---
+            {
+                uid: "12.1", group: 12, topic: "Giới hạn dãy số",
+                text: "Dãy số $(u_n)$ được gọi là có giới hạn $0$ khi $n$ dần tới dương vô cực nếu $|u_n|$ có thể nhỏ hơn một số dương bé tùy ý kể từ một số hạng nào đó trở đi. Kí hiệu nào sau đây đúng?",
+                options: [
+                    "$\\lim\\limits_{n \\to +\\infty} u_n = 0$.",
+                    "$\\lim\\limits_{n \\to 0} u_n = 0$.",
+                    "$\\lim\\limits_{n \\to -\\infty} u_n = 0$.",
+                    "$\\lim\\limits_{n \\to 1} u_n = 0$."
+                ],
+                correct: 0,
+                explanation: "Kí hiệu chuẩn là $\\lim\\limits_{n \\to +\\infty} u_n = 0$."
+            },
+            {
+                uid: "12.2", group: 12, topic: "Giới hạn dãy số",
+                text: "Giới hạn $\\lim\\limits_{n \\to +\\infty} \\dfrac{1}{n^k}$ (với $k$ là số nguyên dương cho trước) bằng:",
+                options: ["$1$.", "$0$.", "$+\\infty$.", "$-\\infty$."],
+                correct: 1,
+                explanation: "Với $k$ nguyên dương, $\\lim\\limits_{n \\to +\\infty} \\dfrac{1}{n^k} = 0$."
+            },
+            {
+                uid: "12.3", group: 12, topic: "Giới hạn dãy số",
+                text: "Với $q$ là số thực thỏa mãn $|q| < 1$, giới hạn $\\lim\\limits_{n \\to +\\infty} q^n$ bằng:",
+                options: ["$1$.", "$q$.", "$0$.", "$+\\infty$."],
+                correct: 2,
+                explanation: "Theo giới hạn cơ bản: $\\lim\\limits_{n \\to +\\infty} q^n = 0$ nếu $|q| < 1$."
+            },
+            {
+                uid: "12.4", group: 12, topic: "Giới hạn dãy số",
+                text: "Dãy số $(u_n)$ có giới hạn là số thực $a$ khi $n \\to +\\infty$ nếu:",
+                options: [
+                    "$\\lim\\limits_{n \\to +\\infty} (u_n + a) = 0$.",
+                    "$\\lim\\limits_{n \\to +\\infty} (u_n - a) = 0$.",
+                    "$\\lim\\limits_{n \\to +\\infty} (u_n \\cdot a) = 0$.",
+                    "$\\lim\\limits_{n \\to +\\infty} \\left(\\dfrac{u_n}{a}\\right) = 0$."
+                ],
+                correct: 1,
+                explanation: "Theo định nghĩa, $\\lim\\limits_{n \\to +\\infty} u_n = a \\Leftrightarrow \\lim\\limits_{n \\to +\\infty} (u_n - a) = 0$."
+            },
+            {
+                uid: "12.5", group: 12, topic: "Giới hạn dãy số",
+                text: "Khẳng định nào sau đây đúng về giới hạn $\\lim\\limits_{n \\to +\\infty} q^n$?",
+                options: [
+                    "Bằng $0$ nếu $|q| \\ge 1$.",
+                    "Bằng $+\\infty$ nếu $|q| < 1$.",
+                    "Bằng $+\\infty$ nếu $q > 1$.",
+                    "Bằng $+\\infty$ nếu $|q| \\le 1$."
+                ],
+                correct: 2,
+                explanation: "Với $q > 1$ thì $\\lim\\limits_{n \\to +\\infty} q^n = +\\infty$."
+            }
+        ];
+
+        // PART II: 5 True/False Questions from PDF (Each exam picks 2 randomly & shuffles a, b, c, d)
+        const PART2_BANK = [
+            {
+                uid: "TF-2.1",
+                topic: "Hình hộp & Quan hệ song song",
+                text: "Cho hình hộp $ABCD.EFGH$. Xét tính đúng sai của các khẳng định sau:",
+                svg: SVGS.tf2_1,
+                items: [
+                    {
+                        text: "Hai đường thẳng $BE$ và $CH$ song song với nhau.",
+                        correct: true,
+                        explanation: "Tứ giác $BCHE$ có $BC \\parallel EH$ và $BC = EH$ nên là hình bình hành, suy ra $BE \\parallel CH$."
+                    },
+                    {
+                        text: "Đường thẳng $AE$ song song với mặt phẳng $(CFH)$.",
+                        correct: false,
+                        explanation: "Vì $AE \\parallel CG$ mà $CG$ cắt mặt phẳng $(CFH)$ tại $C$ nên $AE$ cắt mặt phẳng $(CFH)$, không song song."
+                    },
+                    {
+                        text: "Mặt phẳng $(BED)$ song song với mặt phẳng $(CFH)$.",
+                        correct: true,
+                        explanation: "Ta có $BE \\parallel CH$ và $BD \\parallel FH$, mà $BE \\cap BD = B$ nên $(BED) \\parallel (CFH)$."
+                    },
+                    {
+                        text: "Hình chiếu song song của điểm $D$ theo phương $HF$ lên mặt phẳng $(BCGF)$ là điểm $B$.",
+                        correct: true,
+                        explanation: "Ta có $BD \\parallel HF$ và $B \\in (BCGF)$ nên hình chiếu song song của $D$ theo phương $HF$ lên $(BCGF)$ là $B$."
+                    }
+                ]
+            },
+            {
+                uid: "TF-2.2",
+                topic: "Hình hộp & Phép chiếu song song",
+                text: "Cho hình hộp $ABCD.A'B'C'D'$. Xét tính đúng sai của các khẳng định sau:",
+                svg: SVGS.tf2_2,
+                items: [
+                    {
+                        text: "Hai đường thẳng $BC'$ và $AD$ song song với nhau.",
+                        correct: false,
+                        explanation: "$AD \\parallel BC$ trong khi $BC'$ cắt $BC$ tại $B$, nên $BC'$ và $AD$ chéo nhau."
+                    },
+                    {
+                        text: "Đường thẳng $BD$ song song với mặt phẳng $(AB'D')$.",
+                        correct: true,
+                        explanation: "Ta có $BD \\parallel B'D'$, $B'D' \\subset (AB'D')$ và $BD \\not\\subset (AB'D')$ nên $BD \\parallel (AB'D')$."
+                    },
+                    {
+                        text: "Mặt phẳng $(BC'D)$ song song với mặt phẳng $(AB'D)$.",
+                        correct: false,
+                        explanation: "Hai mặt phẳng $(BC'D)$ và $(AB'D)$ có chung điểm $D$ nên chúng cắt nhau, không song song."
+                    },
+                    {
+                        text: "Hình chiếu song song của điểm $D$ theo phương $AA'$ lên mặt phẳng $(AB'D')$ là điểm $D'$.",
+                        correct: true,
+                        explanation: "Vì $DD' \\parallel AA'$ và $D' \\in (AB'D')$ nên hình chiếu song song của $D$ theo phương $AA'$ lên $(AB'D')$ là $D'$."
+                    }
+                ]
+            },
+            {
+                uid: "TF-2.3",
+                topic: "Hình chóp & Song song",
+                text: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi. Gọi $H, I, K$ lần lượt là trung điểm của $SA, AB, CD$. Xét tính đúng sai của các khẳng định sau:",
+                svg: SVGS.tf2_3,
+                items: [
+                    {
+                        text: "Hai đường thẳng $HK$ và $AD$ song song với nhau.",
+                        correct: false,
+                        explanation: "$H \\in SA, K \\in CD$ nên $HK$ và $AD$ là hai đường thẳng chéo nhau."
+                    },
+                    {
+                        text: "Đường thẳng $HK$ song song với mặt phẳng $(SBC)$.",
+                        correct: true,
+                        explanation: "Ta có $HI \\parallel SB$ và $IK \\parallel BC \\Rightarrow (HIK) \\parallel (SBC)$. Vì $HK \\subset (HIK)$ nên $HK \\parallel (SBC)$."
+                    },
+                    {
+                        text: "Mặt phẳng $(HIK)$ song song với mặt phẳng $(SAD)$.",
+                        correct: false,
+                        explanation: "Hai mặt phẳng $(HIK)$ và $(SAD)$ có điểm chung $H$ nên chúng cắt nhau."
+                    },
+                    {
+                        text: "Hình chiếu song song của $\\Delta HIK$ theo phương $AB$ lên mặt phẳng $(SAD)$ là $\\Delta HAD$.",
+                        correct: true,
+                        explanation: "Theo phương $AB$ (song song $CD$): $H \\mapsto H$, $I \\mapsto A$, $K \\mapsto D$. Do đó hình chiếu của $\\Delta HIK$ là $\\Delta HAD$."
+                    }
+                ]
+            },
+            {
+                uid: "TF-2.4",
+                topic: "Hình lăng trụ & Phép chiếu",
+                text: "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Xét tính đúng sai của các khẳng định sau:",
+                svg: SVGS.tf2_4,
+                items: [
+                    {
+                        text: "Hai đường thẳng $AB$ và $A'B'$ song song với nhau.",
+                        correct: true,
+                        explanation: "Mặt bên $ABB'A'$ của hình lăng trụ là hình bình hành nên $AB \\parallel A'B'$."
+                    },
+                    {
+                        text: "Đường thẳng $A'B$ song song với mặt phẳng $(ACC')$.",
+                        correct: false,
+                        explanation: "Điểm $A' \\in (ACC')$ nên đường thẳng $A'B$ cắt mặt phẳng $(ACC')$ tại $A'$."
+                    },
+                    {
+                        text: "Mặt phẳng $(ACC')$ song song với mặt phẳng $(A'B'B)$.",
+                        correct: false,
+                        explanation: "Hai mặt phẳng $(ACC')$ và $(A'B'B)$ cắt nhau theo giao tuyến $AA'$."
+                    },
+                    {
+                        text: "Hình chiếu của tam giác $ABC'$ theo phương $AA'$ lên mặt phẳng $(A'B'C')$ là $\\Delta A'B'C'$.",
+                        correct: true,
+                        explanation: "Theo phương $AA'$ (song song $BB'$): $A \\mapsto A'$, $B \\mapsto B'$, $C' \\mapsto C'$. Vậy ảnh của $\\Delta ABC'$ là $\\Delta A'B'C'$."
+                    }
+                ]
+            },
+            {
+                uid: "TF-2.5",
+                topic: "Tứ diện & Trọng tâm",
+                text: "Cho tứ diện $ABCD$ và $M, N, P$ lần lượt là trọng tâm các tam giác $ABD, ACD, BCD$. Xét tính đúng sai của các khẳng định sau:",
+                svg: SVGS.tf2_5,
+                items: [
+                    {
+                        text: "Hai đường thẳng $MN$ và $BC$ song song với nhau.",
+                        correct: true,
+                        explanation: "Gọi $I, J$ là trung điểm $BD, CD$. Theo định lí Thalès trong $\\Delta AIJ$, $MN \\parallel IJ \\parallel BC$."
+                    },
+                    {
+                        text: "Đường thẳng $MN$ song song với mặt phẳng $(ABC)$.",
+                        correct: true,
+                        explanation: "Vì $MN \\parallel BC$, $BC \\subset (ABC)$ và $MN \\not\\subset (ABC)$ nên $MN \\parallel (ABC)$."
+                    },
+                    {
+                        text: "Mặt phẳng $(MNP)$ song song với mặt phẳng $(BCD)$.",
+                        correct: false,
+                        explanation: "Điểm $P \\in (BCD)$ nên $(MNP)$ cắt $(BCD)$ (chính xác là $(MNP) \\parallel (ABC)$)."
+                    },
+                    {
+                        text: "Hình chiếu song song của $\\Delta ANC$ theo phương $AB$ lên mặt phẳng $(BCD)$ là $\\Delta BPC$.",
+                        correct: true,
+                        explanation: "Ta có $NP \\parallel AB$ (do cùng tỉ số $\\frac{2}{3}$ từ $D$), $A \\mapsto B$, $N \\mapsto P$, $C \\mapsto C$, nên hình chiếu là $\\Delta BPC$."
+                    }
+                ]
+            }
+        ];
+
+        // PART III: 10 Short Answer Questions (5 CSC + 5 CSN) — Each exam picks 1 CSC + 1 CSN
+        const PART3_BANK = [
+            // --- CẤP SỐ CỘNG (group: 'csc') ---
+            {
+                uid: "SA-1.1", group: "csc", topic: "Cấp số cộng",
+                text: "Cho cấp số cộng $(u_n)$ có số hạng tổng quát $u_n = 2n - 3$. Tính giá trị $u_1 + 2d$ (với $d$ là công sai).",
+                answer: "3",
+                explanation: "Ta có $u_1 = 2(1) - 3 = -1$ và $d = u_{n+1} - u_n = 2$. Vậy $u_1 + 2d = -1 + 2\\cdot 2 = 3$."
+            },
+            {
+                uid: "SA-1.2", group: "csc", topic: "Cấp số cộng",
+                text: "Cho cấp số cộng $(u_n): 5; 9; 13; \\dots$ có số hạng tổng quát $u_n = u_1 + d(n - 1)$. Tính giá trị $2u_1 - d$.",
+                answer: "6",
+                explanation: "Ta có $u_1 = 5$ và $d = 9 - 5 = 4$. Khi đó $2u_1 - d = 2\\cdot 5 - 4 = 6$."
+            },
+            {
+                uid: "SA-1.3", group: "csc", topic: "Cấp số cộng",
+                text: "Cho cấp số cộng $(u_n)$ thỏa mãn $\\begin{cases} u_4 + u_7 = 26 \\\\ u_4 \\cdot u_7 = 160 \\end{cases}$ và công sai $d > 0$. Tính $u_{15}$.",
+                answer: "32",
+                explanation: "Từ $u_4 + u_7 = 26, u_4 u_7 = 160$ và $d > 0 \\Rightarrow u_4 = 10, u_7 = 16$. Suy ra $d = 2, u_1 = 4 \\Rightarrow u_{15} = 4 + 14\\cdot 2 = 32$."
+            },
+            {
+                uid: "SA-1.4", group: "csc", topic: "Cấp số cộng",
+                text: "Cho cấp số cộng $(u_n)$ thỏa mãn $\\begin{cases} u_5 + 3u_3 - u_2 = -21 \\\\ 3u_7 - 2u_4 = -34 \\end{cases}$. Hãy tính số hạng thứ $100$ của cấp số cộng đó.",
+                answer: "-295",
+                explanation: "Hệ tương đương $\\begin{cases} 3u_1 + 9d = -21 \\\\ u_1 + 12d = -34 \\end{cases} \\Leftrightarrow \\begin{cases} u_1 = 2 \\\\ d = -3 \\end{cases}$. Vậy $u_{100} = 2 + 99(-3) = -295$."
+            },
+            {
+                uid: "SA-1.5", group: "csc", topic: "Cấp số cộng",
+                text: "Một cấp số cộng có $7$ số hạng. Biết rằng tổng của số hạng đầu và số hạng cuối bằng $30$, còn tổng của số hạng thứ ba và số hạng thứ sáu bằng $35$. Tính số hạng thứ bảy của cấp số cộng đó.",
+                answer: "30",
+                explanation: "Ta có $\\begin{cases} u_1 + u_7 = 30 \\\\ u_3 + u_6 = 35 \\end{cases} \\Leftrightarrow \\begin{cases} 2u_1 + 6d = 30 \\\\ 2u_1 + 7d = 35 \\end{cases} \\Leftrightarrow \\begin{cases} u_1 = 0 \\\\ d = 5 \\end{cases} \\Rightarrow u_7 = 30$."
+            },
+
+            // --- CẤP SỐ NHÂN (group: 'csn') ---
+            {
+                uid: "SA-2.1", group: "csn", topic: "Cấp số nhân",
+                text: "Viết $4$ số $u_2, u_3, u_4, u_5$ xen giữa hai số $u_1 = 5$ và $u_6 = 160$ để được một cấp số nhân. Tính giá trị $u_2 - 2u_3 + u_4 - u_5$.",
+                answer: "-70",
+                explanation: "Ta có $u_6 = u_1 q^5 \\Rightarrow 160 = 5q^5 \\Rightarrow q = 2$. Suy ra $u_2 = 10, u_3 = 20, u_4 = 40, u_5 = 80 \\Rightarrow 10 - 40 + 40 - 80 = -70$."
+            },
+            {
+                uid: "SA-2.2", group: "csn", topic: "Cấp số nhân",
+                text: "Một cấp số nhân gồm $4$ số hạng dương có công bội $q$ bằng $\\dfrac{1}{4}$ lần số hạng thứ nhất, tổng của hai số hạng đầu bằng $24$. Tìm tích của $4$ số hạng cấp số nhân đó.",
+                answer: "262144",
+                explanation: "Ta có $q = \\dfrac{1}{4}u_1$ và $u_1(1 + q) = 24 \\Rightarrow u_1 = 8, q = 2$. Bốn số hạng là $8; 16; 32; 64$, tích bằng $8\\cdot 16\\cdot 32\\cdot 64 = 262144$."
+            },
+            {
+                uid: "SA-2.3", group: "csn", topic: "Cấp số nhân",
+                text: "Cho cấp số nhân $(u_n)$ có công bội $q$, thỏa mãn $\\begin{cases} u_3 = 243u_8 \\\\ u_4 = \\dfrac{2}{27} \\end{cases}$. Tính giá trị biểu thức $1000u_1 + 3q$.",
+                answer: "2001",
+                explanation: "Từ $u_3 = 243u_8 \\Rightarrow q^5 = \\dfrac{1}{243} \\Rightarrow q = \\dfrac{1}{3}$. Do $u_4 = u_1 q^3 = \\dfrac{2}{27} \\Rightarrow u_1 = 2$. Vậy $1000u_1 + 3q = 2000 + 1 = 2001$."
+            },
+            {
+                uid: "SA-2.4", group: "csn", topic: "Cấp số nhân",
+                text: "Cho cấp số nhân $(u_n)$ có công bội $q$, thỏa mãn $\\begin{cases} u_{20} = 8u_{17} \\\\ u_1 + u_5 = 272 \\end{cases}$. Tính giá trị biểu thức $u_1^2 + q$.",
+                answer: "258",
+                explanation: "Từ $u_{20} = 8u_{17} \\Rightarrow q^3 = 8 \\Rightarrow q = 2$. Do $u_1(1 + q^4) = 272 \\Rightarrow 17u_1 = 272 \\Rightarrow u_1 = 16$. Vậy $u_1^2 + q = 256 + 2 = 258$."
+            },
+            {
+                uid: "SA-2.5", group: "csn", topic: "Cấp số nhân",
+                text: "Cho cấp số nhân $(u_n)$ có công bội $q > 1$, thỏa mãn $\\begin{cases} u_3 = 16 \\\\ u_2 + u_4 = 40 \\end{cases}$. Tính tổng $8$ số hạng đầu của cấp số nhân $(u_n)$.",
+                answer: "1020",
+                explanation: "Ta có $\\dfrac{q}{1 + q^2} = \\dfrac{16}{40} = \\dfrac{2}{5} \\Rightarrow q = 2$ (vì $q > 1$) và $u_1 = 4$. Suy ra $S_8 = 4\\cdot\\dfrac{2^8 - 1}{2 - 1} = 1020$."
+            }
+        ];
+
+        /* =========================================================
+         * 3. SHUFFLE & RANDOM EXAM GENERATOR
+         * ========================================================= */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function generateRandomizedExam() {
+            // 1. Pick 1 question from each of the 12 topic groups (12 MC questions total)
+            const chosenP1 = [];
+            for (let g = 1; g <= 12; g++) {
+                const pool = PART1_BANK.filter(q => q.group === g);
+                chosenP1.push(pool[Math.floor(Math.random() * pool.length)]);
+            }
+
+            // Shuffle question order & options A, B, C, D
+            const activePart1 = shuffleArray(chosenP1).map((q, index) => {
+                const indexed = q.options.map((text, origIdx) => ({ text, isCorrect: origIdx === q.correct }));
+                const shuffledOpts = shuffleArray(indexed);
+                return {
+                    id: index + 1,
+                    uid: q.uid,
+                    topic: q.topic,
+                    text: q.text,
+                    options: shuffledOpts.map(o => o.text),
+                    correct: shuffledOpts.findIndex(o => o.isCorrect),
+                    explanation: q.explanation
+                };
+            });
+
+            // 2. Pick 2 True/False questions from 5 & shuffle sub-items a, b, c, d
+            const subKeys = ['a', 'b', 'c', 'd'];
+            const activePart2 = shuffleArray(PART2_BANK).slice(0, 2).map((q, index) => ({
+                id: index + 1,
+                uid: q.uid,
+                topic: q.topic,
+                text: q.text,
+                svg: q.svg || "",
+                items: shuffleArray(q.items).map((it, i) => ({
+                    key: subKeys[i],
+                    text: it.text,
+                    correct: it.correct,
+                    explanation: it.explanation
+                }))
+            }));
+
+            // 3. Pick 1 CSC + 1 CSN Short Answer question and shuffle order
+            const cscPool = PART3_BANK.filter(q => q.group === 'csc');
+            const csnPool = PART3_BANK.filter(q => q.group === 'csn');
+            const chosenP3 = shuffleArray([
+                cscPool[Math.floor(Math.random() * cscPool.length)],
+                csnPool[Math.floor(Math.random() * csnPool.length)]
+            ]);
+            const activePart3 = chosenP3.map((q, index) => ({
+                id: index + 1,
+                uid: q.uid,
+                topic: q.topic,
+                text: q.text,
+                answer: q.answer,
+                explanation: q.explanation
+            }));
+
+            const examCode = `MĐ-${Math.floor(1000 + Math.random() * 9000)}`;
+            return { examCode, activePart1, activePart2, activePart3 };
+        }
+
+        /* =========================================================
+         * 4. APPLICATION STATE
+         * ========================================================= */
+        let currentExam = null;
+        let studentInfo = { name: "", cls: "" };
+        let userPart1 = {};
+        let userPart2 = {};
+        let userPart3 = {};
+        let isSubmitted = false;
+        let timeLeft = 45 * 60;
+        let timerInterval = null;
+
+        const TOTAL_ITEMS = 12 + 8 + 2; // 22 items
+
+        function renderMathSafe(el) {
+            try {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(el, {
+                        delimiters: [
+                            { left: "$$", right: "$$", display: true },
+                            { left: "$", right: "$", display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } catch (e) {
+                console.warn("KaTeX warning:", e);
+            }
+        }
+
+        function validateStartInputs() {
+            const nameInput = document.getElementById('start-name').value.trim();
+            const classInput = document.getElementById('start-class').value.trim();
+            const errEl = document.getElementById('start-error');
+
+            if (!nameInput || !classInput) {
+                errEl.classList.remove('hidden');
+                return false;
+            }
+            errEl.classList.add('hidden');
+            studentInfo.name = nameInput;
+            studentInfo.cls = classInput;
+            return true;
+        }
+
+        /* =========================================================
+         * 5. PAPER MODE (BLANK EXAM WITHOUT ANSWERS FOR PRINTING / PDF)
+         * ========================================================= */
+        function openPaperMode(autoDownloadPDF) {
+            if (!validateStartInputs()) return;
+            currentExam = generateRandomizedExam();
+            showPaperScreen(autoDownloadPDF);
+        }
+
+        function switchCurrentExamToPaper() {
+            clearInterval(timerInterval);
+            showPaperScreen(false);
+        }
+
+        function showPaperScreen(autoDownloadPDF) {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('exam-workspace').classList.add('hidden');
+            document.getElementById('paper-preview-screen').classList.remove('hidden');
+
+            renderPaperSheet();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (autoDownloadPDF) {
+                // Give KaTeX a moment to finish rendering before generating PDF
+                setTimeout(() => {
+                    downloadBlankPaperPDF();
+                }, 450);
+            }
+        }
+
+        function shuffleNewPaperExam() {
+            currentExam = generateRandomizedExam();
+            renderPaperSheet();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToStartFromPaper() {
+            document.getElementById('paper-preview-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function renderPaperSheet() {
+            const labels = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('paper-sheet-content');
+
+            // Part I HTML (Strictly NO answers)
+            const p1Html = currentExam.activePart1.map(q => `
+                <div class="paper-block mb-3.5 text-[14.5px]">
+                    <div class="mb-1.5"><strong>Câu ${q.id}.</strong> ${q.text}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 pl-4">
+                        ${q.options.map((opt, idx) => `<div><strong>${labels[idx]}.</strong> ${opt}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Part II HTML (Strictly NO answers, with Đ / S checkboxes for paper)
+            const p2Html = currentExam.activePart2.map(q => `
+                <div class="paper-block mb-4 text-[14.5px]">
+                    <div class="mb-1.5"><strong>Câu ${q.id}.</strong> ${q.text}</div>
+                    ${q.svg}
+                    <table class="w-full border-collapse border border-slate-400 text-[14px] mt-2">
+                        <thead>
+                            <tr class="bg-slate-100">
+                                <th class="border border-slate-400 px-2.5 py-1 text-left">Mệnh đề</th>
+                                <th class="border border-slate-400 px-2 py-1 text-center w-16">Đúng</th>
+                                <th class="border border-slate-400 px-2 py-1 text-center w-16">Sai</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${q.items.map(it => `
+                                <tr>
+                                    <td class="border border-slate-400 px-2.5 py-1.5"><strong>${it.key})</strong> ${it.text}</td>
+                                    <td class="border border-slate-400 px-2 py-1.5 text-center">&#9744;</td>
+                                    <td class="border border-slate-400 px-2 py-1.5 text-center">&#9744;</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `).join('');
+
+            // Part III HTML (Strictly NO answers, with dotted line to write answer)
+            const p3Html = currentExam.activePart3.map(q => `
+                <div class="paper-block mb-3.5 text-[14.5px]">
+                    <div><strong>Câu ${q.id}.</strong> ${q.text}</div>
+                    <div class="mt-2 font-semibold text-[14px]">
+                        Đáp số: <span class="inline-block border-b border-dotted border-slate-800 w-44">&nbsp;</span>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <!-- Formal Exam Header -->
+                <div class="grid grid-cols-12 gap-2 border-b-2 border-slate-800 pb-3 text-center">
+                    <div class="col-span-5 text-[13px] leading-snug">
+                        <p class="font-bold uppercase">TRƯỜNG THPT</p>
+                        <p class="font-bold uppercase">TỔ TOÁN – TIN</p>
+                        <p class="mt-1">———————</p>
+                    </div>
+                    <div class="col-span-7 text-[13.5px] leading-snug">
+                        <p class="font-bold uppercase text-[15px]">ĐỀ ÔN TẬP CUỐI HỌC KÌ I — MÔN TOÁN 11</p>
+                        <p class="italic">Thời gian làm bài: 45 phút (không kể thời gian phát đề)</p>
+                        <p class="font-bold mt-0.5">Mã đề: ${currentExam.examCode}</p>
+                    </div>
+                </div>
+
+                <!-- Student Info Bar -->
+                <div class="grid grid-cols-12 gap-2 border border-slate-500 rounded px-3 py-2 text-[14px]">
+                    <div class="col-span-7"><strong>Họ và tên học sinh:</strong> ${studentInfo.name}</div>
+                    <div class="col-span-3"><strong>Lớp:</strong> ${studentInfo.cls}</div>
+                    <div class="col-span-2"><strong>Điểm:</strong> .........</div>
+                </div>
+
+                <!-- Part I -->
+                <div>
+                    <h2 class="font-bold text-[15px] uppercase border-b border-slate-400 pb-1 mb-2.5">
+                        PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (6,0 điểm)
+                    </h2>
+                    <p class="italic text-[13.5px] mb-3">Thí sinh trả lời từ Câu 1 đến Câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án (0,5 điểm/câu).</p>
+                    ${p1Html}
+                </div>
+
+                <!-- Part II -->
+                <div>
+                    <h2 class="font-bold text-[15px] uppercase border-b border-slate-400 pb-1 mb-2.5">
+                        PHẦN II. Câu trắc nghiệm đúng sai (2,0 điểm)
+                    </h2>
+                    <p class="italic text-[13.5px] mb-3">Thí sinh trả lời Câu 1 và Câu 2. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh đánh dấu (X) vào ô Đúng hoặc Sai (0,25 điểm/ý).</p>
+                    ${p2Html}
+                </div>
+
+                <!-- Part III -->
+                <div>
+                    <h2 class="font-bold text-[15px] uppercase border-b border-slate-400 pb-1 mb-2.5">
+                        PHẦN III. Câu trắc nghiệm trả lời ngắn (2,0 điểm)
+                    </h2>
+                    <p class="italic text-[13.5px] mb-3">Thí sinh trả lời Câu 1 và Câu 2. Điền kết quả số vào chỗ trống (1,0 điểm/câu).</p>
+                    ${p3Html}
+                </div>
+
+                <div class="text-center font-bold tracking-widest pt-2 text-[14px]">
+                    —————— HẾT ——————
+                </div>
+            `;
+
+            renderMathSafe(container);
+        }
+
+        function removeVietnameseTones(str) {
+            return str
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                .replace(/[^a-zA-Z0-9\s_-]/g, '')
+                .trim()
+                .replace(/\s+/g, '_');
+        }
+
+        async function downloadBlankPaperPDF() {
+            const btn = document.getElementById('btn-download-paper-pdf');
+            const originalHtml = btn.innerHTML;
+
+            if (typeof html2pdf === 'undefined') {
+                window.print();
+                return;
+            }
+
+            const safeName = removeVietnameseTones(studentInfo.name || 'Hoc_Sinh');
+            const safeClass = removeVietnameseTones(studentInfo.cls || '11');
+            const fileName = `De_Giay_Toan_11_${currentExam.examCode}_${safeName}_${safeClass}.pdf`;
+            const sheetEl = document.getElementById('paper-sheet-content');
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = `
+                    <svg class="w-4 h-4 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                    <span>Đang tạo PDF...</span>
+                `;
+
+                const opt = {
+                    margin: [10, 10, 10, 10],
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                };
+
+                await html2pdf().set(opt).from(sheetEl).save();
+            } catch (err) {
+                console.error("Lỗi tải PDF đề giấy:", err);
+                window.print();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        /* =========================================================
+         * 6. ONLINE EXAM MODE
+         * ========================================================= */
+        function startOnlineExam() {
+            if (!validateStartInputs()) return;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('paper-preview-screen').classList.add('hidden');
+            document.getElementById('exam-workspace').classList.remove('hidden');
+            initFreshOnlineSession();
+        }
+
+        function initFreshOnlineSession() {
+            currentExam = generateRandomizedExam();
+            userPart1 = {};
+            userPart2 = {};
+            userPart3 = {};
+            isSubmitted = false;
+            timeLeft = 45 * 60;
+
+            document.getElementById('header-exam-code').textContent = currentExam.examCode;
+            document.getElementById('header-student-label').textContent = `${studentInfo.name} • Lớp ${studentInfo.cls}`;
+            document.getElementById('banner-exam-code').textContent = `Mã đề ngẫu nhiên: ${currentExam.examCode}`;
+            document.getElementById('banner-student-info').textContent = `Học sinh: ${studentInfo.name} • Lớp: ${studentInfo.cls}`;
+
+            document.getElementById('result-panel').classList.add('hidden');
+            document.getElementById('btn-submit-top').textContent = "Nộp bài";
+            document.getElementById('btn-submit-bottom').textContent = "Nộp bài và xem điểm ngay";
+
+            renderOnlinePart1();
+            renderOnlinePart2();
+            renderOnlinePart3();
+            renderNavPalette();
+            updateProgress();
+            renderMathSafe(document.getElementById('exam-workspace'));
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderOnlinePart1() {
+            const container = document.getElementById('part1-container');
+            const labels = ['A', 'B', 'C', 'D'];
+            container.innerHTML = currentExam.activePart1.map(q => `
+                <article id="card-p1-${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-sm font-extrabold text-indigo-700">Câu ${q.id}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${q.topic}</span>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed mb-4">
+                        ${q.text}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button type="button" id="p1-opt-${q.id}-${idx}" onclick="selectPart1(${q.id}, ${idx})"
+                                class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-start gap-3 cursor-pointer">
+                                <span id="p1-badge-${q.id}-${idx}" class="w-7 h-7 shrink-0 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition">
+                                    ${labels[idx]}
+                                </span>
+                                <span class="text-sm sm:text-base text-slate-800 pt-0.5 leading-relaxed">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="p1-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        <span class="font-bold text-amber-900">Lời giải chi tiết: </span>${q.explanation}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderOnlinePart2() {
+            const container = document.getElementById('part2-container');
+            container.innerHTML = currentExam.activePart2.map(q => `
+                <article id="card-p2-${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-emerald-700">Câu ${q.id} (Đúng / Sai)</span>
+                            <span id="p2-score-badge-${q.id}" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${q.topic}</span>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed mb-4">
+                        ${q.text}
+                        ${q.svg}
+                    </div>
+                    <div class="space-y-2.5">
+                        ${q.items.map(item => {
+                            const itemKey = `${q.id}_${item.key}`;
+                            return `
+                                <div id="p2-row-${itemKey}" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 transition space-y-2.5">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div class="text-sm sm:text-base text-slate-800 leading-relaxed flex-1">
+                                            <span class="font-bold text-emerald-700 mr-1">${item.key})</span>${item.text}
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <button type="button" id="p2-btn-${itemKey}-true" onclick="selectPart2(${q.id}, '${item.key}', true)"
+                                                class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:border-emerald-500 text-xs sm:text-sm font-bold text-slate-700 transition cursor-pointer min-w-[76px]">
+                                                Đúng
+                                            </button>
+                                            <button type="button" id="p2-btn-${itemKey}-false" onclick="selectPart2(${q.id}, '${item.key}', false)"
+                                                class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:border-rose-500 text-xs sm:text-sm font-bold text-slate-700 transition cursor-pointer min-w-[76px]">
+                                                Sai
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="p2-exp-${itemKey}" class="hidden p-3 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        <span id="p2-status-${itemKey}" class="font-bold mr-1"></span>${item.explanation}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderOnlinePart3() {
+            const container = document.getElementById('part3-container');
+            container.innerHTML = currentExam.activePart3.map(q => `
+                <article id="card-p3-${q.id}" class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-amber-700">Câu ${q.id} (Trả lời ngắn)</span>
+                            <span id="p3-score-badge-${q.id}" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${q.topic}</span>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed mb-4">
+                        ${q.text}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label for="p3-input-${q.id}" class="text-xs sm:text-sm font-bold text-slate-700">Đáp số của em:</label>
+                        <input id="p3-input-${q.id}" type="text" inputmode="decimal" placeholder="Nhập số..."
+                            oninput="onPart3Input(${q.id}, this.value)"
+                            class="w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                    </div>
+                    <div id="p3-exp-${q.id}" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        <span id="p3-status-${q.id}" class="font-bold mr-1"></span>${q.explanation}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderNavPalette() {
+            const palette = document.getElementById('nav-palette');
+            let html = `<span class="text-[11px] font-bold text-indigo-600 mr-1">P.I:</span>`;
+            currentExam.activePart1.forEach(q => {
+                html += `<button type="button" id="nav-p1-${q.id}" onclick="scrollToEl('card-p1-${q.id}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">${q.id}</button>`;
+            });
+            html += `<span class="text-[11px] font-bold text-emerald-600 ml-2 mr-1">P.II:</span>`;
+            currentExam.activePart2.forEach(q => {
+                html += `<button type="button" id="nav-p2-${q.id}" onclick="scrollToEl('card-p2-${q.id}')" class="px-2.5 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">Đ/S ${q.id}</button>`;
+            });
+            html += `<span class="text-[11px] font-bold text-amber-600 ml-2 mr-1">P.III:</span>`;
+            currentExam.activePart3.forEach(q => {
+                html += `<button type="button" id="nav-p3-${q.id}" onclick="scrollToEl('card-p3-${q.id}')" class="px-2.5 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">TLN ${q.id}</button>`;
+            });
+            palette.innerHTML = html;
+        }
+
+        function scrollToEl(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const y = el.getBoundingClientRect().top + window.scrollY - 82;
+                window.scrollTo({ top: y, behavior: 'smooth' });
+            }
+        }
+
+        /* =========================================================
+         * 7. INTERACTION, TIMER & GRADING
+         * ========================================================= */
+        function selectPart1(qId, optIdx) {
+            if (isSubmitted) return;
+            userPart1[qId] = optIdx;
+            const q = currentExam.activePart1.find(item => item.id === qId);
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`p1-opt-${qId}-${idx}`);
+                const badge = document.getElementById(`p1-badge-${qId}-${idx}`);
+                if (idx === optIdx) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-indigo-600', 'bg-indigo-50', 'ring-1', 'ring-indigo-600');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-indigo-600', 'text-white');
+                } else {
+                    btn.classList.add('border-slate-200', 'bg-white');
+                    btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-1', 'ring-indigo-600');
+                    badge.classList.add('bg-slate-100', 'text-slate-700');
+                    badge.classList.remove('bg-indigo-600', 'text-white');
+                }
+            });
+            const navBtn = document.getElementById(`nav-p1-${qId}`);
+            navBtn.className = "w-8 h-8 rounded-lg bg-indigo-600 text-white text-xs font-bold transition cursor-pointer";
+            updateProgress();
+        }
+
+        function selectPart2(qId, key, val) {
+            if (isSubmitted) return;
+            const itemKey = `${qId}_${key}`;
+            userPart2[itemKey] = val;
+
+            const btnTrue = document.getElementById(`p2-btn-${itemKey}-true`);
+            const btnFalse = document.getElementById(`p2-btn-${itemKey}-false`);
+            [btnTrue, btnFalse].forEach(b => {
+                b.className = "px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 transition cursor-pointer min-w-[76px]";
+            });
+            if (val === true) {
+                btnTrue.className = "px-4 py-2 rounded-xl border border-emerald-600 bg-emerald-600 text-xs sm:text-sm font-bold text-white shadow-sm transition cursor-pointer min-w-[76px]";
+            } else {
+                btnFalse.className = "px-4 py-2 rounded-xl border border-rose-600 bg-rose-600 text-xs sm:text-sm font-bold text-white shadow-sm transition cursor-pointer min-w-[76px]";
+            }
+
+            const q = currentExam.activePart2.find(item => item.id === qId);
+            const answeredCount = q.items.filter(it => userPart2[`${qId}_${it.key}`] !== undefined).length;
+            const navBtn = document.getElementById(`nav-p2-${qId}`);
+            navBtn.className = answeredCount === 4
+                ? "px-2.5 h-8 rounded-lg bg-indigo-600 text-white text-xs font-bold transition cursor-pointer"
+                : "px-2.5 h-8 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold transition cursor-pointer";
+            updateProgress();
+        }
+
+        function onPart3Input(qId, val) {
+            if (isSubmitted) return;
+            const trimmed = val.trim();
+            const navBtn = document.getElementById(`nav-p3-${qId}`);
+            if (trimmed !== "") {
+                userPart3[qId] = trimmed;
+                navBtn.className = "px-2.5 h-8 rounded-lg bg-indigo-600 text-white text-xs font-bold transition cursor-pointer";
+            } else {
+                delete userPart3[qId];
+                navBtn.className = "px-2.5 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer";
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalDone = Object.keys(userPart1).length + Object.keys(userPart2).length + Object.keys(userPart3).length;
+            const pct = Math.round((totalDone / TOTAL_ITEMS) * 100);
+            document.getElementById('header-progress').textContent = `${totalDone}/${TOTAL_ITEMS} ý`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (isSubmitted) { clearInterval(timerInterval); return; }
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, timeLeft) / 60);
+            const secs = Math.max(0, timeLeft) % 60;
+            document.getElementById('timer-display').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const box = document.getElementById('timer-box');
+            box.className = timeLeft <= 300
+                ? "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm tabular-nums animate-pulse"
+                : "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-700 font-bold text-sm tabular-nums";
+        }
+
+        function openModal(title, message, confirmText, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerHTML = message;
+            const confirmBtn = document.getElementById('modal-confirm');
+            confirmBtn.textContent = confirmText;
+            confirmBtn.onclick = () => { closeModal(); onConfirm(); };
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSubmitClick() {
+            if (isSubmitted) { scrollToEl('result-panel'); return; }
+            const totalDone = Object.keys(userPart1).length + Object.keys(userPart2).length + Object.keys(userPart3).length;
+            const remaining = TOTAL_ITEMS - totalDone;
+            if (remaining > 0) {
+                openModal(
+                    "Còn câu hỏi chưa làm",
+                    `Em mới hoàn thành <strong>${totalDone}/${TOTAL_ITEMS}</strong> ý (còn <strong>${remaining}</strong> ý chưa điền). Em có chắc chắn muốn nộp bài ngay không?`,
+                    "Vẫn nộp bài",
+                    () => submitExam(false)
+                );
+            } else {
+                openModal(
+                    "Xác nhận nộp bài",
+                    "Em đã hoàn thành tất cả các câu hỏi. Nhấn <strong>Nộp bài</strong> để chấm điểm và xem lời giải chi tiết.",
+                    "Nộp bài",
+                    () => submitExam(false)
+                );
+            }
+        }
+
+        function openNewExamModal() {
+            openModal(
+                "Tạo đề mới ngẫu nhiên?",
+                "Hệ thống sẽ rút câu hỏi mới và xáo trộn toàn bộ đề với một <strong>Mã đề mới</strong>. Đồng hồ 45 phút sẽ bắt đầu lại.",
+                "Tạo đề mới",
+                initFreshOnlineSession
+            );
+        }
+
+        function formatVN(num) { return num.toFixed(2).replace('.', ','); }
+        function normalizeShortAns(str) { return str ? str.trim().replace(',', '.').replace(/\s+/g, '') : ""; }
+
+        function submitExam(isTimeUp) {
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            // Grade Part I (12 × 0.5 = 6.0 pts)
+            let p1Correct = 0;
+            currentExam.activePart1.forEach(q => {
+                const chosen = userPart1[q.id];
+                const isRight = (chosen === q.correct);
+                if (isRight) p1Correct++;
+
+                q.options.forEach((_, idx) => {
+                    const btn = document.getElementById(`p1-opt-${q.id}-${idx}`);
+                    const badge = document.getElementById(`p1-badge-${q.id}-${idx}`);
+                    btn.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-1', 'ring-indigo-600', 'hover:border-indigo-400', 'hover:bg-indigo-50/40');
+                    btn.classList.add('cursor-default');
+
+                    if (idx === q.correct) {
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-1', 'ring-emerald-500');
+                        badge.className = "w-7 h-7 shrink-0 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center";
+                    } else if (idx === chosen && chosen !== q.correct) {
+                        btn.classList.add('border-rose-500', 'bg-rose-50', 'ring-1', 'ring-rose-500');
+                        badge.className = "w-7 h-7 shrink-0 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center";
+                    } else {
+                        btn.classList.add('border-slate-200', 'bg-white', 'opacity-70');
+                        badge.className = "w-7 h-7 shrink-0 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center";
+                    }
+                });
+                document.getElementById(`p1-exp-${q.id}`).classList.remove('hidden');
+                document.getElementById(`nav-p1-${q.id}`).className = isRight
+                    ? "w-8 h-8 rounded-lg bg-emerald-600 text-white text-xs font-bold transition cursor-pointer"
+                    : "w-8 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold transition cursor-pointer";
+            });
+            const p1Score = p1Correct * 0.5;
+
+            // Grade Part II (8 items × 0.25 = 2.0 pts)
+            let p2ItemsCorrect = 0;
+            currentExam.activePart2.forEach(q => {
+                let qRight = 0;
+                q.items.forEach(item => {
+                    const itemKey = `${q.id}_${item.key}`;
+                    const chosen = userPart2[itemKey];
+                    const isRight = (chosen === item.correct);
+                    if (isRight) { qRight++; p2ItemsCorrect++; }
+
+                    const row = document.getElementById(`p2-row-${itemKey}`);
+                    const exp = document.getElementById(`p2-exp-${itemKey}`);
+                    const statusEl = document.getElementById(`p2-status-${itemKey}`);
+                    exp.classList.remove('hidden');
+
+                    const label = item.correct ? "ĐÚNG" : "SAI";
+                    if (isRight) {
+                        row.classList.remove('border-slate-200', 'bg-slate-50/50');
+                        row.classList.add('border-emerald-300', 'bg-emerald-50/60');
+                        statusEl.className = "font-bold text-emerald-700 mr-1";
+                        statusEl.textContent = `✓ Chính xác (Đáp án: ${label}).`;
+                    } else {
+                        row.classList.remove('border-slate-200', 'bg-slate-50/50');
+                        row.classList.add('border-rose-300', 'bg-rose-50/60');
+                        statusEl.className = "font-bold text-rose-700 mr-1";
+                        statusEl.textContent = chosen === undefined
+                            ? `✗ Chưa chọn (Đáp án đúng: ${label}).`
+                            : `✗ Chưa chính xác (Đáp án đúng: ${label}).`;
+                    }
+                });
+
+                const qScore = qRight * 0.25;
+                const badge = document.getElementById(`p2-score-badge-${q.id}`);
+                badge.classList.remove('hidden');
+                badge.textContent = `Đúng ${qRight}/4 ý (+${formatVN(qScore)}đ)`;
+                badge.className = qRight === 4
+                    ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
+                    : (qRight >= 2 ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800" : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800");
+
+                document.getElementById(`nav-p2-${q.id}`).className = qRight === 4
+                    ? "px-2.5 h-8 rounded-lg bg-emerald-600 text-white text-xs font-bold transition cursor-pointer"
+                    : (qRight >= 2 ? "px-2.5 h-8 rounded-lg bg-amber-500 text-white text-xs font-bold transition cursor-pointer" : "px-2.5 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold transition cursor-pointer");
+            });
+            const p2Score = p2ItemsCorrect * 0.25;
+
+            // Grade Part III (2 × 1.0 = 2.0 pts)
+            let p3Correct = 0;
+            currentExam.activePart3.forEach(q => {
+                const inputEl = document.getElementById(`p3-input-${q.id}`);
+                inputEl.readOnly = true;
+                const userVal = normalizeShortAns(userPart3[q.id]);
+                const expectedVal = normalizeShortAns(q.answer);
+                const isRight = (userVal !== "" && parseFloat(userVal) === parseFloat(expectedVal));
+                if (isRight) p3Correct++;
+
+                const badge = document.getElementById(`p3-score-badge-${q.id}`);
+                const exp = document.getElementById(`p3-exp-${q.id}`);
+                const statusEl = document.getElementById(`p3-status-${q.id}`);
+                badge.classList.remove('hidden');
+                exp.classList.remove('hidden');
+
+                if (isRight) {
+                    inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                    badge.textContent = "Đúng (+1,00đ)";
+                    badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+                    statusEl.className = "font-bold text-emerald-700 mr-1";
+                    statusEl.textContent = `✓ Chính xác (Đáp số: ${q.answer}).`;
+                } else {
+                    inputEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                    badge.textContent = "Chưa đúng (0,00đ)";
+                    badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+                    statusEl.className = "font-bold text-rose-700 mr-1";
+                    statusEl.textContent = userVal === ""
+                        ? `✗ Chưa điền đáp số (Đáp án đúng: ${q.answer}).`
+                        : `✗ Chưa chính xác (Đáp án đúng: ${q.answer}).`;
+                }
+
+                document.getElementById(`nav-p3-${q.id}`).className = isRight
+                    ? "px-2.5 h-8 rounded-lg bg-emerald-600 text-white text-xs font-bold transition cursor-pointer"
+                    : "px-2.5 h-8 rounded-lg bg-rose-600 text-white text-xs font-bold transition cursor-pointer";
+            });
+            const p3Score = p3Correct * 1.0;
+            const totalScore = p1Score + p2Score + p3Score;
+
+            const usedSec = 45 * 60 - Math.max(0, timeLeft);
+            const usedMin = Math.floor(usedSec / 60);
+            const usedRemSec = usedSec % 60;
+            const nowStr = new Date().toLocaleString('vi-VN');
+
+            document.getElementById('result-student-info').textContent =
+                `${studentInfo.name} • Lớp ${studentInfo.cls} • ${currentExam.examCode} • Thời gian: ${usedMin}p ${usedRemSec}s • Nộp lúc ${nowStr}` + (isTimeUp ? " (Hết giờ)" : "");
+
+            document.getElementById('res-total-score').textContent = `${formatVN(totalScore)} / 10`;
+            document.getElementById('res-p1-score').textContent = `${formatVN(p1Score)} / 6,0`;
+            document.getElementById('res-p1-count').textContent = `Đúng ${p1Correct}/12 câu`;
+            document.getElementById('res-p2-score').textContent = `${formatVN(p2Score)} / 2,0`;
+            document.getElementById('res-p2-count').textContent = `Đúng ${p2ItemsCorrect}/8 ý`;
+            document.getElementById('res-p3-score').textContent = `${formatVN(p3Score)} / 2,0`;
+            document.getElementById('res-p3-count').textContent = `Đúng ${p3Correct}/2 câu`;
+
+            let rating = "Cần cố gắng thêm";
+            if (totalScore >= 9) rating = "Xuất sắc";
+            else if (totalScore >= 8) rating = "Giỏi";
+            else if (totalScore >= 6.5) rating = "Khá";
+            else if (totalScore >= 5) rating = "Trung bình";
+            document.getElementById('res-rating').textContent = `Xếp loại: ${rating}`;
+
+            document.getElementById('btn-submit-top').textContent = "Xem kết quả";
+            document.getElementById('btn-submit-bottom').textContent = "Xem lại bảng điểm";
+
+            const resultPanel = document.getElementById('result-panel');
+            resultPanel.classList.remove('hidden');
+            scrollToEl('result-panel');
+        }
+
+        async function downloadSubmittedPDF() {
+            const btn = document.getElementById('btn-download-pdf');
+            const originalHtml = btn.innerHTML;
+            if (typeof html2pdf === 'undefined') { window.print(); return; }
+
+            const safeName = removeVietnameseTones(studentInfo.name || 'Hoc_Sinh');
+            const safeClass = removeVietnameseTones(studentInfo.cls || '11');
+            const fileName = `Bai_Lam_Toan_11_${currentExam.examCode}_${safeName}_${safeClass}.pdf`;
+            const exportArea = document.getElementById('exam-export-area');
+            const noPrintEls = exportArea.querySelectorAll('.no-print');
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = `<span>Đang tạo PDF...</span>`;
+                currentExam.activePart3.forEach(q => {
+                    const inp = document.getElementById(`p3-input-${q.id}`);
+                    if (inp) inp.setAttribute('value', inp.value);
+                });
+                noPrintEls.forEach(el => el.classList.add('hidden'));
+
+                const opt = {
+                    margin: [10, 10, 10, 10],
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                };
+                await html2pdf().set(opt).from(exportArea).save();
+            } catch (err) {
+                console.error("Lỗi tải PDF bài làm:", err);
+                window.print();
+            } finally {
+                noPrintEls.forEach(el => el.classList.remove('hidden'));
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+    </script>
+</body>
+</html>
